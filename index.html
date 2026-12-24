@@ -9,91 +9,112 @@
   <style>
     :root {
       color-scheme: light;
-      --background: #f6f7f5;
-      --content: #edf0ec;
+      --background: #f5f7fc;
+      --content: #e9eef8;
       --card: #ffffff;
-      --sidebar: #f0f2ef;
-      --border: #d8ded8;
-      --card-border: #e5eae5;
-      --foreground: #18201b;
-      --muted-foreground: #5a6860;
-      --placeholder: #808f86;
-      --code-foreground: #0f4c45;
-      --primary: #0f6b5f;
+      --sidebar: #eff3fa;
+      --border: #d4dce9;
+      --card-border: #e3e8f2;
+      --foreground: #141925;
+      --muted-foreground: #526075;
+      --placeholder: #7a889d;
+      --code-foreground: #2e56a6;
+      --primary: #3b7be8;
       --primary-foreground: #ffffff;
-      --secondary: #e7ece7;
-      --secondary-foreground: #1e2a23;
-      --accent: #e0efe9;
-      --link: #0b6b62;
-      --success: #16794f;
+      --secondary: #e8eef7;
+      --secondary-foreground: #1a2333;
+      --accent: #e5ecfb;
+      --link: #2f69cc;
+      --success: #158051;
       --warning: #b4690e;
-      --error: #c23b3b;
-      --chart-1: #2563eb;
-      --chart-2: #c26d18;
+      --error: #c63b47;
+      --chart-1: #3b7be8;
+      --chart-2: #c96f1b;
       --chart-3: #15803d;
-      --chart-4: #be123c;
-      --chart-5: #0d9488;
-      --chart-6: #475569;
+      --chart-4: #c43c65;
+      --chart-5: #7c67cb;
+      --chart-6: #64748b;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --background: #101412;
-        --content: #1a211d;
-        --card: #151b18;
-        --sidebar: #121714;
-        --border: #2a342e;
-        --card-border: #222b26;
-        --foreground: #ecf1ed;
-        --muted-foreground: #96a49b;
-        --placeholder: #6e7d74;
-        --code-foreground: #7ee2d3;
-        --primary: #2ba896;
-        --primary-foreground: #081512;
-        --secondary: #1e2722;
-        --secondary-foreground: #e5ece7;
-        --accent: #18302b;
-        --link: #5dd3c1;
+        --background: #0b0e15;
+        --content: #161b26;
+        --card: #121722;
+        --sidebar: #0e121b;
+        --border: #263042;
+        --card-border: #1e2636;
+        --foreground: #edf1f8;
+        --muted-foreground: #93a1b8;
+        --placeholder: #6a7890;
+        --code-foreground: #8eb4ff;
+        --primary: #669df6;
+        --primary-foreground: #091326;
+        --secondary: #1b2230;
+        --secondary-foreground: #e6ecf5;
+        --accent: #1a253a;
+        --link: #7fb0fb;
         --success: #34c283;
         --warning: #f0a846;
-        --error: #f06a6a;
-        --chart-1: #60a5fa;
-        --chart-2: #f59e0b;
+        --error: #f06e7a;
+        --chart-1: #669df6;
+        --chart-2: #f5a642;
         --chart-3: #4ade80;
-        --chart-4: #fb7185;
-        --chart-5: #2dd4bf;
+        --chart-4: #f07ea3;
+        --chart-5: #a78bfa;
         --chart-6: #94a3b8;
+      }
+      :root:not([data-theme="light"]) .aurora-orb {
+        opacity: 0.22;
+      }
+      :root:not([data-theme="light"]) .aurora-orb-rose {
+        opacity: 0.16;
+      }
+      :root:not([data-theme="light"]) .surface-card {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.10),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+          0 16px 38px -16px rgba(0, 0, 0, 0.58);
       }
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --background: #101412;
-      --content: #1a211d;
-      --card: #151b18;
-      --sidebar: #121714;
-      --border: #2a342e;
-      --card-border: #222b26;
-      --foreground: #ecf1ed;
-      --muted-foreground: #96a49b;
-      --placeholder: #6e7d74;
-      --code-foreground: #7ee2d3;
-      --primary: #2ba896;
-      --primary-foreground: #081512;
-      --secondary: #1e2722;
-      --secondary-foreground: #e5ece7;
-      --accent: #18302b;
-      --link: #5dd3c1;
+      --background: #0b0e15;
+      --content: #161b26;
+      --card: #121722;
+      --sidebar: #0e121b;
+      --border: #263042;
+      --card-border: #1e2636;
+      --foreground: #edf1f8;
+      --muted-foreground: #93a1b8;
+      --placeholder: #6a7890;
+      --code-foreground: #8eb4ff;
+      --primary: #669df6;
+      --primary-foreground: #091326;
+      --secondary: #1b2230;
+      --secondary-foreground: #e6ecf5;
+      --accent: #1a253a;
+      --link: #7fb0fb;
       --success: #34c283;
       --warning: #f0a846;
-      --error: #f06a6a;
-      --chart-1: #60a5fa;
-      --chart-2: #f59e0b;
+      --error: #f06e7a;
+      --chart-1: #669df6;
+      --chart-2: #f5a642;
       --chart-3: #4ade80;
-      --chart-4: #fb7185;
-      --chart-5: #2dd4bf;
+      --chart-4: #f07ea3;
+      --chart-5: #a78bfa;
       --chart-6: #94a3b8;
+    }
+
+    :root[data-theme="dark"] .aurora-orb { opacity: 0.22; }
+    :root[data-theme="dark"] .aurora-orb-rose { opacity: 0.16; }
+    :root[data-theme="dark"] .surface-card {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+        0 16px 38px -16px rgba(0, 0, 0, 0.58);
     }
 
     * {
@@ -113,6 +134,90 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Gemini-inspired ambient aurora background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 15% -5%, rgba(66, 133, 244, 0.14), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 88% 4%, rgba(155, 114, 203, 0.13), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 82% 96%, rgba(217, 101, 112, 0.11), transparent 62%),
+        radial-gradient(ellipse 60% 50% at 10% 88%, rgba(79, 179, 246, 0.10), transparent 60%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(84px);
+      opacity: 0.24;
+      will-change: transform;
+      animation: auroraDrift 24s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-blue {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -14%;
+      left: -8%;
+      background: radial-gradient(circle, #4285f4 0%, #6ba3f8 50%, transparent 74%);
+      animation-duration: 26s;
+    }
+
+    .aurora-orb-violet {
+      width: 40vw;
+      height: 40vw;
+      max-width: 500px;
+      max-height: 500px;
+      top: -10%;
+      right: -8%;
+      background: radial-gradient(circle, #9b72cb 0%, #7d8ae8 52%, transparent 74%);
+      animation-duration: 30s;
+      animation-delay: -6s;
+    }
+
+    .aurora-orb-rose {
+      width: 38vw;
+      height: 38vw;
+      max-width: 480px;
+      max-height: 480px;
+      bottom: -14%;
+      right: 4%;
+      background: radial-gradient(circle, #d96570 0%, #b56fa8 48%, transparent 74%);
+      opacity: 0.18;
+      animation-duration: 28s;
+      animation-delay: -11s;
+    }
+
+    .aurora-orb-cyan {
+      width: 34vw;
+      height: 34vw;
+      max-width: 430px;
+      max-height: 430px;
+      bottom: 4%;
+      left: -6%;
+      background: radial-gradient(circle, #4fa8f6 0%, #64c2d9 52%, transparent 74%);
+      opacity: 0.17;
+      animation-duration: 32s;
+      animation-delay: -4s;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(2.5%, 2%, 0) scale(1.05); }
+      100% { transform: translate3d(-2%, 3%, 0) scale(0.97); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb { animation: none; }
     }
 
     .tabular-nums {
@@ -126,14 +231,41 @@
     .subj-zoology { --subj: var(--chart-4); }
     .subj-fullmock { --subj: var(--chart-5); }
 
+    /* Liquid Glass header bar */
     .header-glass {
-      background-color: color-mix(in srgb, var(--background) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--card) 72%, transparent) 0%,
+        color-mix(in srgb, var(--background) 62%, transparent) 100%
+      );
+      border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      box-shadow:
+        inset 0 -1px 0 color-mix(in srgb, var(--card) 45%, transparent),
+        0 8px 28px -18px rgba(15, 23, 42, 0.25);
+    }
+
+    .glass-pill {
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 74%, transparent) 0%,
+        color-mix(in srgb, var(--card) 46%, transparent) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 78%, transparent),
+        0 4px 16px -8px rgba(15, 23, 42, 0.16);
+    }
+
+    .gemini-bar {
+      background: linear-gradient(90deg, #4285f4 0%, #8a73d6 52%, #d96570 100%);
     }
 
     .table-row-hover:hover {
-      background-color: color-mix(in srgb, var(--content) 55%, transparent);
+      background-color: color-mix(in srgb, var(--card) 42%, transparent);
     }
 
     .error-bar {
@@ -142,8 +274,10 @@
 
     .subj-badge {
       color: var(--subj);
-      background-color: color-mix(in srgb, var(--subj) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--subj) 28%, transparent);
+      background-color: color-mix(in srgb, var(--subj) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--subj) 26%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .subj-dot {
@@ -175,43 +309,89 @@
 
     .status-pill-muted {
       color: var(--muted-foreground);
-      background-color: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
-      border: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--card) 48%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
     }
 
+    /* Core Liquid Glass card surface */
     .surface-card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      transition: border-color 180ms ease, background-color 180ms ease;
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 74%, transparent) 0%,
+        color-mix(in srgb, var(--card) 52%, transparent) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
+      border-top-color: color-mix(in srgb, var(--card) 85%, color-mix(in srgb, var(--foreground) 18%, transparent));
+      border-radius: 18px;
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 82%, transparent),
+        inset 0 -1px 0 color-mix(in srgb, var(--foreground) 4%, transparent),
+        0 10px 30px -14px rgba(15, 23, 42, 0.14),
+        0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: border-color 200ms ease, box-shadow 220ms ease, transform 200ms ease;
+    }
+
+    .surface-card:hover {
+      border-color: color-mix(in srgb, var(--foreground) 16%, transparent);
     }
 
     .surface-subtle {
-      background-color: color-mix(in srgb, var(--card) 60%, var(--content));
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 54%, transparent) 0%,
+        color-mix(in srgb, var(--content) 42%, transparent) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--foreground) 9%, transparent);
+      border-radius: 12px;
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 50%, transparent);
     }
 
+    /* Translucent inner list item cards */
+    .glass-item {
+      background-color: color-mix(in srgb, var(--card) 46%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 9%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 55%, transparent);
+    }
+
+    /* Capsule Liquid Glass tabs */
     .nav-tab {
       position: relative;
-      transition: color 160ms ease, background-color 160ms ease;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+      transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
 
     .nav-tab[aria-selected="true"] {
       color: var(--foreground);
       font-weight: 600;
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 82%, transparent) 0%,
+        color-mix(in srgb, var(--card) 58%, transparent) 100%
+      );
+      border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+      backdrop-filter: blur(16px) saturate(175%);
+      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 88%, transparent),
+        0 4px 12px -6px rgba(66, 133, 244, 0.28);
     }
 
     .nav-tab[aria-selected="true"]::after {
       content: "";
       position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: -1px;
+      left: 16px;
+      right: 16px;
+      bottom: -9px;
       height: 2px;
       border-radius: 999px;
-      background-color: var(--primary);
+      background: linear-gradient(90deg, #4285f4 0%, #9b72cb 55%, #d96570 100%);
     }
 
     .nav-tab[aria-selected="false"] {
@@ -220,36 +400,56 @@
 
     .nav-tab[aria-selected="false"]:hover {
       color: var(--foreground);
-      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+      background-color: color-mix(in srgb, var(--card) 42%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 8%, transparent);
     }
 
     .btn-primary {
-      background-color: var(--primary);
-      color: var(--primary-foreground);
-      transition: opacity 150ms ease, transform 120ms ease;
+      background: linear-gradient(135deg, #3b7be8 0%, #6f6ad6 58%, #b96091 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 18px -6px rgba(66, 133, 244, 0.42);
+      transition: opacity 150ms ease, transform 120ms ease, box-shadow 180ms ease;
     }
 
     .btn-primary:hover {
-      opacity: 0.92;
+      opacity: 0.94;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 8px 22px -6px rgba(105, 102, 214, 0.48);
     }
 
     .btn-primary:active {
-      transform: scale(0.98);
+      transform: scale(0.975);
     }
 
     .btn-secondary {
-      background-color: var(--secondary);
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 70%, transparent) 0%,
+        color-mix(in srgb, var(--secondary) 52%, transparent) 100%
+      );
       color: var(--secondary-foreground);
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 72%, transparent);
       transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
     }
 
     .btn-secondary:hover {
-      background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+      border-color: color-mix(in srgb, var(--foreground) 20%, transparent);
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 86%, transparent) 0%,
+        color-mix(in srgb, var(--secondary) 64%, transparent) 100%
+      );
     }
 
     .btn-secondary:active {
-      transform: scale(0.98);
+      transform: scale(0.975);
     }
 
     .btn-ghost {
@@ -259,21 +459,24 @@
 
     .btn-ghost:hover {
       color: var(--foreground);
-      background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+      background-color: color-mix(in srgb, var(--card) 48%, transparent);
     }
 
     .form-input {
-      background-color: var(--background);
+      background-color: color-mix(in srgb, var(--card) 58%, transparent);
       color: var(--foreground);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
+      border: 1px solid color-mix(in srgb, var(--foreground) 13%, transparent);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
     }
 
     .form-input:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+      background-color: color-mix(in srgb, var(--card) 82%, transparent);
+      border-color: #4285f4;
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.18);
     }
 
     .form-input::placeholder {
@@ -281,23 +484,26 @@
     }
 
     .filter-chip {
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
       color: var(--muted-foreground);
-      background-color: transparent;
-      transition: all 140ms ease;
+      background-color: color-mix(in srgb, var(--card) 40%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 150ms ease;
       white-space: nowrap;
     }
 
     .filter-chip:hover {
       color: var(--foreground);
-      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+      background-color: color-mix(in srgb, var(--card) 68%, transparent);
     }
 
     .filter-chip[data-active="true"] {
-      color: var(--primary-foreground);
-      background-color: var(--primary);
-      border-color: var(--primary);
+      color: #ffffff;
+      background: linear-gradient(135deg, #3b7be8 0%, #7d6cd2 100%);
+      border-color: rgba(255, 255, 255, 0.22);
       font-weight: 500;
+      box-shadow: 0 4px 12px -4px rgba(66, 133, 244, 0.4);
     }
 
     /* Custom crisp checkboxes */
@@ -307,35 +513,36 @@
       width: 18px;
       height: 18px;
       min-width: 18px;
-      border-radius: 5px;
-      border: 1.5px solid var(--border);
-      background-color: var(--background);
+      border-radius: 6px;
+      border: 1.5px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+      background-color: color-mix(in srgb, var(--card) 60%, transparent);
       cursor: pointer;
       display: inline-grid;
       place-content: center;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+      transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
     }
 
     .neet-check:hover {
-      border-color: var(--primary);
+      border-color: #4285f4;
     }
 
     .neet-check:checked {
-      background-color: var(--primary);
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #4285f4 0%, #8a73d6 100%);
+      border-color: transparent;
+      box-shadow: 0 2px 8px -2px rgba(66, 133, 244, 0.45);
     }
 
     .neet-check:checked::after {
       content: "";
       width: 9px;
       height: 5px;
-      border-left: 2px solid var(--primary-foreground);
-      border-bottom: 2px solid var(--primary-foreground);
+      border-left: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
       transform: rotate(-45deg) translate(0.5px, -0.5px);
     }
 
     .neet-check:focus-visible {
-      outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      outline: 2px solid rgba(66, 133, 244, 0.45);
       outline-offset: 2px;
     }
 
@@ -351,8 +558,9 @@
 
     /* Modal backdrop */
     .modal-backdrop {
-      background-color: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(3px);
+      background-color: rgba(10, 14, 24, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       animation: fadeOnly 160ms ease;
     }
 
@@ -362,10 +570,18 @@
     }
 
     .modal-panel {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(
+        150deg,
+        color-mix(in srgb, var(--card) 86%, transparent) 0%,
+        color-mix(in srgb, var(--card) 70%, transparent) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+      border-radius: 20px;
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 90%, transparent),
+        0 28px 70px rgba(10, 14, 24, 0.32);
       animation: fadeSlideIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -375,27 +591,53 @@
 
     /* Toast */
     .toast-banner {
-      background-color: var(--card);
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--card) 84%, transparent) 0%,
+        color-mix(in srgb, var(--card) 68%, transparent) 100%
+      );
       color: var(--foreground);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 86%, transparent),
+        0 14px 36px rgba(15, 23, 42, 0.22);
       animation: fadeSlideIn 180ms ease;
     }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] min-h-full">
 
+  <!-- Subtle Gemini-inspired ambient aurora background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-blue"></div>
+    <div class="aurora-orb aurora-orb-violet"></div>
+    <div class="aurora-orb aurora-orb-cyan"></div>
+    <div class="aurora-orb aurora-orb-rose"></div>
+  </div>
+
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border)] header-glass">
+  <header class="sticky top-0 z-30 header-glass">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-0">
       <div class="flex flex-wrap items-start sm:items-center justify-between gap-3 pb-3">
         <!-- Brand / Exam Title -->
         <div class="min-w-0">
-          <div class="flex items-center gap-2.5 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <defs>
+                <linearGradient id="gemini-spark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4285f4"></stop>
+                  <stop offset="52%" stop-color="#9b72cb"></stop>
+                  <stop offset="100%" stop-color="#d96570"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z" fill="url(#gemini-spark-grad)"></path>
+            </svg>
             <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-tight">
               NEET UG Study Planner
             </h1>
-            <button id="btn-edit-exam-top" type="button" class="text-xs px-2 py-0.5 rounded-md status-pill-muted hover:text-[var(--foreground)] transition-colors cursor-pointer tabular-nums" title="Click to change exam date or target score">
+            <button id="btn-edit-exam-top" type="button" class="text-xs px-2.5 py-0.5 rounded-full status-pill-muted hover:text-[var(--foreground)] transition-colors cursor-pointer tabular-nums" title="Click to change exam date or target score">
               <span id="header-exam-label">NEET 2027</span>
             </button>
           </div>
@@ -406,7 +648,7 @@
 
         <!-- Countdown & Actions -->
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div class="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <div class="glass-pill flex items-center gap-3 px-3.5 py-1.5 rounded-2xl">
             <div class="text-right sm:text-left">
               <div class="text-xs text-[var(--muted-foreground)] leading-none">Countdown</div>
               <div id="header-countdown" class="text-sm font-semibold tabular-nums leading-tight mt-0.5">— days</div>
@@ -418,11 +660,11 @@
             </div>
           </div>
 
-          <button id="btn-theme-toggle" type="button" class="btn-secondary inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-2 rounded-lg cursor-pointer" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <button id="btn-theme-toggle" type="button" class="btn-secondary inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-2 rounded-xl cursor-pointer" aria-label="Toggle light or dark theme" title="Toggle theme">
             <span id="theme-toggle-label">Theme</span>
           </button>
 
-          <button id="btn-open-settings" type="button" class="btn-secondary inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg cursor-pointer" aria-label="Settings and backup">
+          <button id="btn-open-settings" type="button" class="btn-secondary inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl cursor-pointer" aria-label="Settings and backup">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -434,33 +676,33 @@
 
       <!-- Primary Tab Strip -->
       <nav aria-label="Planner sections" class="flex items-center gap-1 overflow-x-auto no-scrollbar -mx-1 px-1" role="tablist">
-        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" class="nav-tab text-xs sm:text-sm px-3.5 py-2 cursor-pointer inline-flex items-center gap-1.5">
           Overview
         </button>
-        <button id="tab-syllabus" role="tab" aria-selected="false" aria-controls="panel-syllabus" data-tab="syllabus" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+        <button id="tab-syllabus" role="tab" aria-selected="false" aria-controls="panel-syllabus" data-tab="syllabus" class="nav-tab text-xs sm:text-sm px-3.5 py-2 cursor-pointer inline-flex items-center gap-1.5">
           Syllabus
-          <span id="tab-syllabus-badge" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">0%</span>
+          <span id="tab-syllabus-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">0%</span>
         </button>
-        <button id="tab-planner" role="tab" aria-selected="false" aria-controls="panel-planner" data-tab="planner" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+        <button id="tab-planner" role="tab" aria-selected="false" aria-controls="panel-planner" data-tab="planner" class="nav-tab text-xs sm:text-sm px-3.5 py-2 cursor-pointer inline-flex items-center gap-1.5">
           Schedule
-          <span id="tab-planner-badge" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">0</span>
+          <span id="tab-planner-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">0</span>
         </button>
-        <button id="tab-mocks" role="tab" aria-selected="false" aria-controls="panel-mocks" data-tab="mocks" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+        <button id="tab-mocks" role="tab" aria-selected="false" aria-controls="panel-mocks" data-tab="mocks" class="nav-tab text-xs sm:text-sm px-3.5 py-2 cursor-pointer inline-flex items-center gap-1.5">
           Mock Tests
         </button>
-        <button id="tab-timer" role="tab" aria-selected="false" aria-controls="panel-timer" data-tab="timer" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+        <button id="tab-timer" role="tab" aria-selected="false" aria-controls="panel-timer" data-tab="timer" class="nav-tab text-xs sm:text-sm px-3.5 py-2 cursor-pointer inline-flex items-center gap-1.5">
           Focus Timer
-          <span id="tab-timer-live" class="hidden text-xs px-1.5 py-0.5 rounded status-pill-success tabular-nums"></span>
+          <span id="tab-timer-live" class="hidden text-xs px-1.5 py-0.5 rounded-full status-pill-success tabular-nums"></span>
         </button>
       </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
 
     <!-- Optional sample data banner -->
-    <div id="sample-banner" class="hidden flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+    <div id="sample-banner" class="hidden surface-subtle flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
       <p class="text-[var(--muted-foreground)]">
         Showing sample mid-preparation progress so you can explore every tracker and chart right away.
       </p>
@@ -482,7 +724,7 @@
             <span id="kpi-syllabus-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">0/82 done</span>
           </div>
           <div class="mt-3 h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
-            <div id="kpi-syllabus-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+            <div id="kpi-syllabus-bar" class="h-full rounded-full gemini-bar transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
@@ -879,8 +1121,15 @@
           <!-- Circular SVG Ring -->
           <div class="relative flex items-center justify-center">
             <svg width="248" height="248" viewBox="0 0 248 248" aria-hidden="true">
-              <circle cx="124" cy="124" r="108" fill="none" stroke="var(--content)" stroke-width="10"></circle>
-              <circle id="timer-ring-progress" cx="124" cy="124" r="108" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"
+              <defs>
+                <linearGradient id="gemini-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4285f4"></stop>
+                  <stop offset="50%" stop-color="#9b72cb"></stop>
+                  <stop offset="100%" stop-color="#d96570"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="124" cy="124" r="108" fill="none" stroke="color-mix(in srgb, var(--foreground) 10%, transparent)" stroke-width="10"></circle>
+              <circle id="timer-ring-progress" cx="124" cy="124" r="108" fill="none" stroke="url(#gemini-ring-grad)" stroke-width="10" stroke-linecap="round"
                 transform="rotate(-90 124 124)" stroke-dasharray="678.58" stroke-dashoffset="0" style="transition: stroke-dashoffset 400ms linear, stroke 200ms ease;"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
@@ -1912,7 +2161,7 @@
           if (eBtn) eBtn.addEventListener("click", () => autoPlanDay(today));
         } else {
           tasksRoot.innerHTML = todayTasks.slice(0, 6).map(t => `
-            <div class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] ${t.done ? "opacity-65" : ""}">
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg glass-item ${t.done ? "opacity-65" : ""}">
               <input type="checkbox" class="neet-check mt-0.5" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} aria-label="Mark ${esc(t.title)} complete" />
               <div class="min-w-0 flex-1">
                 <div class="text-xs sm:text-sm font-medium leading-snug ${t.done ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(t.title)}</div>
@@ -1947,7 +2196,7 @@
           pqRoot.innerHTML = priorityChapters.slice(0, 5).map(({ ch, cs }) => {
             const overdue = cs.nextRev && cs.nextRev <= today;
             return `
-              <button type="button" data-open-chapter="${ch.id}" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--card-border)] hover:border-[var(--border)] bg-[var(--background)] cursor-pointer transition-colors">
+              <button type="button" data-open-chapter="${ch.id}" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg glass-item hover:border-[var(--border)] cursor-pointer transition-colors">
                 <div class="min-w-0">
                   <div class="text-xs sm:text-sm font-medium truncate">${esc(ch.title)}</div>
                   <div class="flex items-center gap-1.5 mt-0.5 text-xs">
@@ -2179,7 +2428,7 @@
               </div>
               <div class="space-y-2">
                 ${sTasks.length ? sTasks.map(t => `
-                  <div class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] ${t.done ? "opacity-65" : ""}">
+                  <div class="flex items-start gap-2.5 p-2.5 rounded-lg glass-item ${t.done ? "opacity-65" : ""}">
                     <input type="checkbox" class="neet-check mt-0.5" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} aria-label="Toggle ${esc(t.title)}" />
                     <div class="min-w-0 flex-1">
                       <div class="text-xs sm:text-sm font-medium leading-snug ${t.done ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(t.title)}</div>
@@ -2230,7 +2479,7 @@
               </button>
               <div class="space-y-1.5 min-h-[72px]">
                 ${dayTasks.map(t => `
-                  <div class="p-2 rounded-md border border-[var(--card-border)] bg-[var(--background)] text-xs ${t.done ? "opacity-60" : ""}">
+                  <div class="p-2 rounded-md glass-item text-xs ${t.done ? "opacity-60" : ""}">
                     <div class="flex items-center gap-1.5">
                       <span class="${subjectClass(t.subject)} w-2 h-2 rounded-full subj-dot shrink-0"></span>
                       <span class="font-medium truncate ${t.done ? "line-through" : ""}">${esc(t.title)}</span>
@@ -2391,7 +2640,7 @@
           mList.innerHTML = `<div class="surface-subtle p-5 text-center text-xs text-[var(--muted-foreground)]">No mistakes logged yet. Record errors from mocks so you don't repeat them.</div>`;
         } else {
           mList.innerHTML = state.mistakes.map(e => `
-            <div class="flex items-start gap-2.5 p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] ${e.fixed ? "opacity-65" : ""}">
+            <div class="flex items-start gap-2.5 p-3 rounded-lg glass-item ${e.fixed ? "opacity-65" : ""}">
               <input type="checkbox" class="neet-check mt-0.5" data-toggle-mistake="${e.id}" ${e.fixed ? "checked" : ""} aria-label="Mark mistake fixed" />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap text-xs mb-1">
@@ -2624,7 +2873,7 @@
         const ratio = timer.totalSec > 0 ? Math.max(0, Math.min(1, timer.remainingSec / timer.totalSec)) : 0;
         const ring = document.getElementById("timer-ring-progress");
         ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
-        ring.style.stroke = timer.phase === "break" ? "var(--success)" : "var(--primary)";
+        ring.style.stroke = timer.phase === "break" ? "var(--success)" : "url(#gemini-ring-grad)";
         renderTimerLiveBadge();
       }
 
@@ -2655,7 +2904,7 @@
 
         const listRoot = document.getElementById("timer-session-list");
         listRoot.innerHTML = todaySessions.length ? todaySessions.map(s => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg glass-item text-xs">
             <div class="min-w-0">
               <div class="font-medium truncate">${esc(s.label)}</div>
               <span class="${subjectClass(s.subject)} subj-badge inline-block px-1.5 py-0.5 rounded mt-1">${esc(s.subject)}</span>
