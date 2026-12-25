@@ -65,12 +65,8 @@
         --chart-5: #a78bfa;
         --chart-6: #94a3b8;
       }
-      :root:not([data-theme="light"]) .aurora-orb {
-        opacity: 0.22;
-      }
-      :root:not([data-theme="light"]) .aurora-orb-rose {
-        opacity: 0.16;
-      }
+      :root:not([data-theme="light"]) .aurora-orb { opacity: 0.22; }
+      :root:not([data-theme="light"]) .aurora-orb-rose { opacity: 0.16; }
       :root:not([data-theme="light"]) .surface-card {
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.10),
@@ -591,10 +587,11 @@
 
     /* Toast */
     .toast-banner {
+      pointer-events: auto;
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 84%, transparent) 0%,
-        color-mix(in srgb, var(--card) 68%, transparent) 100%
+        color-mix(in srgb, var(--card) 88%, transparent) 0%,
+        color-mix(in srgb, var(--card) 72%, transparent) 100%
       );
       color: var(--foreground);
       border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
@@ -604,6 +601,76 @@
         inset 0 1px 0 color-mix(in srgb, var(--card) 86%, transparent),
         0 14px 36px rgba(15, 23, 42, 0.22);
       animation: fadeSlideIn 180ms ease;
+    }
+
+    /* Schedule UI polish */
+    .day-pill {
+      background-color: color-mix(in srgb, var(--card) 48%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      transition: all 150ms ease;
+    }
+
+    .day-pill:hover {
+      background-color: color-mix(in srgb, var(--card) 72%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+    }
+
+    .day-pill[data-selected="true"] {
+      background: linear-gradient(145deg, rgba(66, 133, 244, 0.22) 0%, rgba(155, 114, 203, 0.18) 100%);
+      border-color: rgba(66, 133, 244, 0.48);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 75%, transparent),
+        0 6px 16px -8px rgba(66, 133, 244, 0.42);
+    }
+
+    .drop-zone {
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      border-radius: 12px;
+      border: 1.5px dashed transparent;
+    }
+
+    .drop-zone-active {
+      background-color: rgba(66, 133, 244, 0.08);
+      border-color: rgba(66, 133, 244, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(66, 133, 244, 0.2);
+    }
+
+    .task-card {
+      cursor: grab;
+      transition: transform 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+
+    .task-card:hover {
+      border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+    }
+
+    .task-card:active {
+      cursor: grabbing;
+    }
+
+    .task-card.dragging {
+      opacity: 0.42;
+      transform: scale(0.985);
+    }
+
+    .reason-chip {
+      color: var(--link);
+      background-color: rgba(66, 133, 244, 0.10);
+      border: 1px solid rgba(66, 133, 244, 0.22);
+    }
+
+    .range-slider {
+      accent-color: #4285f4;
+      cursor: pointer;
+    }
+
+    .week-col-active {
+      border-color: rgba(66, 133, 244, 0.52) !important;
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card) 86%, transparent),
+        0 8px 24px -10px rgba(66, 133, 244, 0.35);
     }
   </style>
 </head>
@@ -952,11 +1019,11 @@
     <!-- ===================== TAB 3: SCHEDULE / PLANNER ===================== -->
     <section id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" class="hidden space-y-4 panel-animate">
       <!-- Planner Toolbar -->
-      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="surface-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
-          <div class="inline-flex p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-            <button id="btn-view-daily" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer transition-colors">Daily</button>
-            <button id="btn-view-weekly" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer transition-colors">Weekly</button>
+          <div class="inline-flex p-0.5 rounded-full surface-subtle">
+            <button id="btn-view-daily" type="button" class="text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition-all">Daily</button>
+            <button id="btn-view-weekly" type="button" class="text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition-all">Weekly</button>
           </div>
           <div class="flex items-center gap-1">
             <button id="btn-date-prev" type="button" class="btn-secondary p-1.5 rounded-lg cursor-pointer" aria-label="Previous day or week">
@@ -969,38 +1036,128 @@
             <button id="btn-date-today" type="button" class="btn-ghost text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer">Today</button>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-planner-autoplan" type="button" class="btn-secondary text-xs font-medium px-3 py-2 rounded-lg cursor-pointer">Auto-plan Day</button>
-          <button id="btn-open-add-task" type="button" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg cursor-pointer">+ Add Study Block</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btn-planner-autoplan" type="button" class="btn-primary inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-xl cursor-pointer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z"></path>
+            </svg>
+            Smart Auto-Plan
+          </button>
+          <button id="btn-open-add-task" type="button" class="btn-secondary text-xs font-medium px-3 py-2 rounded-xl cursor-pointer">+ Add Block</button>
+        </div>
+      </div>
+
+      <!-- Unfinished Carry-Over Banner -->
+      <div id="carryover-banner" class="hidden surface-subtle flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+        <span id="carryover-text" class="text-[var(--foreground)]"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-carryover-move" type="button" class="btn-secondary text-xs font-medium px-2.5 py-1 rounded-lg cursor-pointer">Move to Today</button>
+          <button id="btn-carryover-dismiss" type="button" class="btn-ghost text-xs px-2 py-1 rounded-lg cursor-pointer">Dismiss</button>
         </div>
       </div>
 
       <!-- Daily View Container -->
       <div id="planner-daily-view" class="space-y-4">
-        <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="daily-heading" class="text-sm sm:text-base font-semibold tracking-tight">Today</h2>
-            <p id="daily-subheading" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5"></p>
+        <!-- Quick 7-day strip -->
+        <div id="planner-week-strip" class="grid grid-cols-7 gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar"></div>
+
+        <!-- Daily Progress, Subject Balance & Quick Filter Card -->
+        <div class="surface-card p-4 space-y-3.5">
+          <div class="flex flex-wrap items-start sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="daily-heading" class="text-sm sm:text-base font-semibold tracking-tight">Today</h2>
+                <span id="daily-phase-badge" class="text-xs px-2 py-0.5 rounded-full reason-chip tabular-nums"></span>
+              </div>
+              <p id="daily-subheading" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <div class="flex-1 sm:w-52 space-y-1">
+                <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+                  <span id="daily-goal-label">Daily goal</span>
+                  <span id="daily-pct-text">0%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div id="daily-progress-bar" class="h-full rounded-full gemini-bar transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <button id="btn-clear-day" type="button" class="btn-ghost text-xs px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0 hover:text-[var(--error)]" title="Clear all incomplete blocks on this day">Clear day</button>
+            </div>
           </div>
-          <div class="w-full sm:w-56 space-y-1">
-            <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
-              <span>Day progress</span>
-              <span id="daily-pct-text">0%</span>
-            </div>
-            <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
-              <div id="daily-progress-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
-            </div>
+
+          <!-- Subject Hour Balance + Distribution Bar -->
+          <div class="space-y-1.5 pt-2 border-t border-[var(--card-border)]">
+            <div id="daily-balance-bar" class="h-2 rounded-full bg-[var(--content)] overflow-hidden flex gap-px"></div>
+            <div id="daily-balance-legend" class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] tabular-nums"></div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1" role="group" aria-label="Filter daily blocks">
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="All" data-active="true">All</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="pending" data-active="false">Pending</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="done" data-active="false">Done</button>
+            <span class="h-4 w-px bg-[var(--border)] mx-0.5 shrink-0"></span>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Physics" data-active="false">Physics</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Chemistry" data-active="false">Chemistry</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Botany" data-active="false">Botany</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Zoology" data-active="false">Zoology</button>
           </div>
         </div>
+
+        <!-- Inline Quick-Add Bar -->
+        <form id="quick-add-form" class="surface-subtle p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input id="qa-title" type="text" placeholder="Quick add a study block (e.g., Biomolecules NCERT revision)…" class="form-input flex-1 px-3 py-1.5 text-xs sm:text-sm min-w-0" />
+          <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+            <select id="qa-slot" class="form-input text-xs py-1.5 px-2 flex-1 sm:flex-none" aria-label="Time slot">
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+              <option value="Night">Night</option>
+            </select>
+            <select id="qa-subject" class="form-input text-xs py-1.5 px-2 flex-1 sm:flex-none" aria-label="Subject">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Botany">Botany</option>
+              <option value="Zoology">Zoology</option>
+            </select>
+            <select id="qa-duration" class="form-input text-xs py-1.5 px-2 tabular-nums" aria-label="Duration">
+              <option value="0.5">0.5h</option>
+              <option value="1">1h</option>
+              <option value="1.5" selected>1.5h</option>
+              <option value="2">2h</option>
+              <option value="2.5">2.5h</option>
+              <option value="3">3h</option>
+            </select>
+            <button type="submit" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer shrink-0">Add</button>
+          </div>
+        </form>
+
+        <p class="hidden sm:block text-xs text-[var(--muted-foreground)] px-1">
+          Tip: Drag any study block between slots to rearrange, tap <strong>▶ Timer</strong> to jump straight into focus mode, or link blocks to syllabus chapters for one-tap progress sync.
+        </p>
 
         <div id="daily-slots-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
       <!-- Weekly View Container -->
       <div id="planner-weekly-view" class="hidden space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h2 id="weekly-heading" class="text-sm sm:text-base font-semibold tracking-tight">Week Overview</h2>
-          <span id="weekly-total-hours" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        <div class="surface-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="weekly-heading" class="text-sm sm:text-base font-semibold tracking-tight">Week Overview</h2>
+              <p id="weekly-total-hours" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5"></p>
+            </div>
+            <button id="btn-weekly-autoplan" type="button" class="btn-primary text-xs font-medium px-3.5 py-2 rounded-xl cursor-pointer inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z"></path>
+              </svg>
+              Auto-plan Full Week
+            </button>
+          </div>
+          <div class="space-y-1.5">
+            <div id="weekly-balance-bar" class="h-2 rounded-full bg-[var(--content)] overflow-hidden flex gap-px"></div>
+            <div id="weekly-balance-legend" class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] tabular-nums"></div>
+          </div>
         </div>
         <div id="weekly-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3"></div>
       </div>
@@ -1275,6 +1432,13 @@
         <input id="task-title" type="text" required placeholder="e.g., Electrostatics PYQs (2018–2026)" class="form-input w-full px-3 py-2 text-xs sm:text-sm" />
       </label>
 
+      <label class="block space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)]">Link Syllabus Chapter (optional — enables one-tap sync)</span>
+        <select id="task-chapter" class="form-input w-full px-2.5 py-2 text-xs">
+          <option value="">— None —</option>
+        </select>
+      </label>
+
       <div class="grid grid-cols-2 gap-3 text-xs">
         <label class="space-y-1">
           <span class="text-[var(--muted-foreground)]">Date</span>
@@ -1332,6 +1496,84 @@
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
         <button type="button" data-close-modal="modal-task" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
         <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Block</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Smart Auto-Plan Modal -->
+  <div id="modal-autoplan" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-autoplan-title">
+    <form id="form-autoplan" class="modal-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="url(#gemini-spark-grad)" aria-hidden="true">
+              <path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z"></path>
+            </svg>
+            <h3 id="modal-autoplan-title" class="text-base font-semibold tracking-tight">Smart Auto-Schedule</h3>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Builds a prioritized PCB schedule using mock scores, weak chapters, overdue revisions, mistakes &amp; exam phase.</p>
+        </div>
+        <button type="button" data-close-modal="modal-autoplan" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Diagnostic Insight Summary -->
+      <div id="ap-insights" class="surface-subtle p-3.5 text-xs space-y-1.5"></div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)] font-medium">Schedule Scope</span>
+          <select id="ap-scope" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="day">Selected Day</option>
+            <option value="rest_week">Remaining Week (Selected → Sun)</option>
+            <option value="week">Full 7-Day Week (Mon → Sun)</option>
+          </select>
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)] font-medium">Strategy Preset</span>
+          <select id="ap-strategy" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="adaptive">Adaptive (Mocks + Weak + Spaced Rev.)</option>
+            <option value="weak">Weak Areas First</option>
+            <option value="revision">Revision &amp; PYQ Sprint</option>
+            <option value="balanced">Balanced PCB (50 / 25 / 25)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs items-center">
+        <label class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[var(--muted-foreground)] font-medium">Daily Study Budget</span>
+            <span id="ap-hours-readout" class="font-semibold tabular-nums">8.0 hrs / day</span>
+          </div>
+          <input id="ap-hours" type="range" min="3" max="14" step="0.5" value="8" class="range-slider w-full" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)] font-medium">Existing Blocks</span>
+          <select id="ap-mode" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="fill">Fill empty slots only (keep mine)</option>
+            <option value="replace">Replace incomplete blocks (keep done)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+        <input id="ap-sunday-mock" type="checkbox" class="neet-check" checked />
+        <span>Include <strong>Sunday 2:00–5:00 PM Full Mock (3h)</strong> &amp; Evening Error Analysis</span>
+      </label>
+
+      <!-- Live Generated Plan Preview -->
+      <div class="space-y-2 pt-2 border-t border-[var(--card-border)]">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium">Preview</span>
+          <span id="ap-preview-summary" class="text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+        <div id="ap-preview" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+        <button type="button" data-close-modal="modal-autoplan" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+        <button type="submit" id="btn-ap-apply" class="btn-primary text-xs font-medium px-4 py-2 rounded-xl cursor-pointer">Apply Schedule</button>
       </div>
     </form>
   </div>
@@ -1827,6 +2069,10 @@
         activeTab: "overview",
         plannerView: "daily",
         selectedDate: toLocalISO(),
+        planFilter: "All",
+        carryoverDismissedFor: "",
+        dragTaskId: null,
+        pendingAutoPlan: null,
         mockChartMode: "total",
         editingChapterId: null,
         filters: {
@@ -1861,17 +2107,34 @@
       /* ------------------------------------------------------------------
        * 4. Toast & Audio Notification
        * ------------------------------------------------------------------ */
-      function showToast(message) {
+      function showToast(message, undoFn = null) {
         const root = document.getElementById("toast-root");
         const el = document.createElement("div");
-        el.className = "toast-banner text-xs font-medium px-3.5 py-2 rounded-xl";
-        el.textContent = message;
-        root.appendChild(el);
-        setTimeout(() => {
+        el.className = "toast-banner text-xs font-medium px-3.5 py-2 rounded-xl flex items-center gap-3";
+        const span = document.createElement("span");
+        span.textContent = message;
+        el.appendChild(span);
+        let dismissed = false;
+        const remove = () => {
+          if (dismissed) return;
+          dismissed = true;
           el.style.opacity = "0";
           el.style.transition = "opacity 220ms ease";
           setTimeout(() => el.remove(), 240);
-        }, 2600);
+        };
+        if (typeof undoFn === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "font-semibold text-[var(--link)] hover:underline cursor-pointer shrink-0";
+          btn.textContent = "Undo";
+          btn.addEventListener("click", () => {
+            undoFn();
+            remove();
+          });
+          el.appendChild(btn);
+        }
+        root.appendChild(el);
+        setTimeout(remove, undoFn ? 4500 : 2600);
       }
 
       function playChime() {
@@ -2376,80 +2639,221 @@
       }
 
       /* ------------------------------------------------------------------
-       * 9. Daily & Weekly Schedule Planner
+       * 9. Daily & Weekly Schedule Planner + Adaptive Auto-Scheduler
        * ------------------------------------------------------------------ */
+      function getMondayISO(dateISO) {
+        const [y, m, d] = dateISO.split("-").map(Number);
+        const dayIdx = (new Date(y, m - 1, d).getDay() + 6) % 7; // Monday = 0
+        return addDaysISO(dateISO, -dayIdx);
+      }
+
+      function isSundayISO(dateISO) {
+        const [y, m, d] = dateISO.split("-").map(Number);
+        return new Date(y, m - 1, d).getDay() === 0;
+      }
+
+      function getExamPhase() {
+        const daysLeft = diffDays(toLocalISO(), state.settings.examDate);
+        if (daysLeft <= 30) return { key: "sprint", label: "Final Sprint", daysLeft };
+        if (daysLeft <= 90) return { key: "practice", label: "PYQ & Mock Phase", daysLeft };
+        return { key: "build", label: "Build & Consolidate", daysLeft };
+      }
+
+      function renderSubjectBalance(tasks, barId, legendId) {
+        const hrs = { Physics: 0, Chemistry: 0, Botany: 0, Zoology: 0 };
+        let total = 0;
+        tasks.forEach(t => {
+          const d = Number(t.duration || 0);
+          if (hrs[t.subject] !== undefined) hrs[t.subject] += d;
+          total += d;
+        });
+        const barEl = document.getElementById(barId);
+        const legEl = document.getElementById(legendId);
+        if (!barEl || !legEl) return;
+        if (total <= 0) {
+          barEl.innerHTML = "";
+          legEl.innerHTML = `<span>No hours scheduled yet — recommended split: Bio 50% · Phy 25% · Chem 25%</span>`;
+          return;
+        }
+        barEl.innerHTML = SUBJECTS.filter(s => hrs[s] > 0).map(s =>
+          `<div class="${subjectClass(s)} subj-bar h-full" style="width:${((hrs[s] / total) * 100).toFixed(1)}%" title="${s}: ${hrs[s].toFixed(1)}h"></div>`
+        ).join("");
+        const bioHrs = hrs.Botany + hrs.Zoology;
+        const bioPct = Math.round((bioHrs / total) * 100);
+        const items = SUBJECTS.map(s =>
+          `<span class="${subjectClass(s)} inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full subj-dot"></span>${s.slice(0, 3)} ${hrs[s].toFixed(1)}h</span>`
+        ).join("");
+        legEl.innerHTML = `<div class="flex items-center gap-3 flex-wrap">${items}</div><span>Bio share: <strong class="text-[var(--foreground)]">${bioPct}%</strong> (NEET: 50%)</span>`;
+      }
+
+      function renderCarryoverBanner() {
+        const banner = document.getElementById("carryover-banner");
+        const today = toLocalISO();
+        if (!banner) return;
+        const overdueTasks = state.tasks.filter(t => !t.done && t.date < today && t.date >= addDaysISO(today, -3));
+        if (ui.selectedDate !== today || !overdueTasks.length || ui.carryoverDismissedFor === today) {
+          banner.classList.add("hidden");
+          banner.classList.remove("flex");
+          return;
+        }
+        document.getElementById("carryover-text").innerHTML = `<strong>${overdueTasks.length}</strong> unfinished block${overdueTasks.length > 1 ? "s" : ""} from the past 3 days.`;
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+      }
+
+      function renderWeekStrip() {
+        const strip = document.getElementById("planner-week-strip");
+        if (!strip) return;
+        const mon = getMondayISO(ui.selectedDate);
+        const today = toLocalISO();
+        strip.innerHTML = Array.from({ length: 7 }, (_, i) => {
+          const iso = addDaysISO(mon, i);
+          const dTasks = state.tasks.filter(t => t.date === iso);
+          const totH = dTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+          const doneH = dTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+          const pct = totH > 0 ? Math.round((doneH / totH) * 100) : 0;
+          const [yy, mm, dd] = iso.split("-").map(Number);
+          const wk = new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { weekday: "short" });
+          const selected = iso === ui.selectedDate;
+          const isToday = iso === today;
+          const isSun = i === 6;
+          return `
+            <button type="button" data-select-day="${iso}" data-selected="${selected}" class="day-pill rounded-xl px-1.5 sm:px-2.5 py-2 text-center cursor-pointer min-w-0">
+              <div class="text-xs leading-none ${isToday ? "font-semibold text-[var(--link)]" : "text-[var(--muted-foreground)]"}">${wk.slice(0, 3)}${isSun ? "·M" : ""}</div>
+              <div class="text-sm font-semibold tabular-nums mt-1 leading-none">${dd}</div>
+              <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-1 leading-none hidden sm:block">${totH > 0 ? `${totH.toFixed(1)}h` : "—"}</div>
+              <div class="mt-1.5 h-1 rounded-full bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded-full ${pct >= 100 ? "bg-[var(--success)]" : "gemini-bar"}" style="width:${pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function inferStageFromType(type) {
+        if (type === "NCERT Reading" || type === "Lecture") return "ncert";
+        if (type === "PYQs" || type === "MCQ Practice") return "pyq";
+        if (type === "Revision" || type === "Error Analysis") return "rev";
+        return "";
+      }
+
       function renderPlanner() {
         const dViewBtn = document.getElementById("btn-view-daily");
         const wViewBtn = document.getElementById("btn-view-weekly");
         const isDaily = ui.plannerView === "daily";
         dViewBtn.className = isDaily
-          ? "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]"
-          : "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+          ? "text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer glass-pill text-[var(--foreground)]"
+          : "text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
         wViewBtn.className = !isDaily
-          ? "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]"
-          : "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+          ? "text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer glass-pill text-[var(--foreground)]"
+          : "text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
 
         document.getElementById("planner-date-input").value = ui.selectedDate;
         document.getElementById("planner-daily-view").classList.toggle("hidden", !isDaily);
         document.getElementById("planner-weekly-view").classList.toggle("hidden", isDaily);
 
+        renderCarryoverBanner();
         if (isDaily) renderDailyPlanner();
         else renderWeeklyPlanner();
       }
 
       function renderDailyPlanner() {
+        renderWeekStrip();
         const date = ui.selectedDate;
-        const tasks = state.tasks.filter(t => t.date === date);
-        const totalHrs = tasks.reduce((a, t) => a + Number(t.duration || 0), 0);
-        const doneHrs = tasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const allDayTasks = state.tasks.filter(t => t.date === date);
+        const totalHrs = allDayTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+        const doneHrs = allDayTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const goalHrs = state.settings.dailyHours || 8;
         const pct = totalHrs > 0 ? Math.round((doneHrs / totalHrs) * 100) : 0;
+        const phase = getExamPhase();
 
         document.getElementById("daily-heading").textContent = formatFullDay(date);
-        document.getElementById("daily-subheading").textContent = `${tasks.length} study blocks · ${doneHrs.toFixed(1)}h completed of ${totalHrs.toFixed(1)}h planned`;
+        const phaseBadge = document.getElementById("daily-phase-badge");
+        phaseBadge.textContent = isSundayISO(date)
+          ? "Sunday Mock Day"
+          : `${phase.label}${phase.daysLeft > 0 ? ` · ${phase.daysLeft}d left` : ""}`;
+        document.getElementById("daily-subheading").textContent = `${allDayTasks.filter(t => t.done).length}/${allDayTasks.length} blocks done · ${doneHrs.toFixed(1)}h completed · ${totalHrs.toFixed(1)}h planned of ${goalHrs}h target`;
+        document.getElementById("daily-goal-label").textContent = `${doneHrs.toFixed(1)}h / ${totalHrs.toFixed(1)}h`;
         document.getElementById("daily-pct-text").textContent = `${pct}%`;
         document.getElementById("daily-progress-bar").style.width = `${pct}%`;
 
+        renderSubjectBalance(allDayTasks, "daily-balance-bar", "daily-balance-legend");
+
+        document.querySelectorAll("[data-plan-filter]").forEach(b => {
+          b.setAttribute("data-active", b.dataset.planFilter === ui.planFilter ? "true" : "false");
+        });
+
+        const visibleTasks = allDayTasks.filter(t => {
+          if (ui.planFilter === "All") return true;
+          if (ui.planFilter === "pending") return !t.done;
+          if (ui.planFilter === "done") return t.done;
+          return t.subject === ui.planFilter;
+        });
+
         const slotMeta = {
-          Morning: "6:00 AM – 11:00 AM",
-          Afternoon: "12:00 PM – 4:00 PM",
-          Evening: "4:00 PM – 8:00 PM",
-          Night: "8:00 PM – 11:00 PM"
+          Morning: "6:00 AM – 11:00 AM · Peak focus",
+          Afternoon: isSundayISO(date) ? "2:00 PM – 5:00 PM · NEET exam window" : "12:00 PM – 4:00 PM · Exam conditioning",
+          Evening: "4:00 PM – 8:00 PM · Practice & errors",
+          Night: "8:00 PM – 11:00 PM · Spaced recall"
         };
 
-        document.getElementById("daily-slots-container").innerHTML = SLOTS.map(slot => {
-          const sTasks = tasks.filter(t => t.slot === slot);
-          const sHrs = sTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+        document.getElementById("daily-slots-container").innerHTML = SLOTS.map((slot, slotIdx) => {
+          const sTasks = visibleTasks.filter(t => t.slot === slot);
+          const allSlotHrs = allDayTasks.filter(t => t.slot === slot).reduce((a, t) => a + Number(t.duration || 0), 0);
           return `
-            <div class="surface-card p-4 space-y-3">
+            <div class="surface-card p-4 space-y-3 flex flex-col">
               <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
-                <div>
+                <div class="min-w-0">
                   <h3 class="text-sm font-semibold">${slot}</h3>
-                  <p class="text-xs text-[var(--muted-foreground)]">${slotMeta[slot]}</p>
+                  <p class="text-xs text-[var(--muted-foreground)] truncate">${slotMeta[slot]}</p>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${sHrs.toFixed(1)}h</span>
-                  <button type="button" data-add-slot="${slot}" class="btn-secondary text-xs px-2 py-1 rounded-md cursor-pointer">+ Add</button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${allSlotHrs.toFixed(1)}h</span>
+                  <button type="button" data-add-slot="${slot}" class="btn-secondary text-xs px-2.5 py-1 rounded-lg cursor-pointer">+ Add</button>
                 </div>
               </div>
-              <div class="space-y-2">
-                ${sTasks.length ? sTasks.map(t => `
-                  <div class="flex items-start gap-2.5 p-2.5 rounded-lg glass-item ${t.done ? "opacity-65" : ""}">
-                    <input type="checkbox" class="neet-check mt-0.5" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} aria-label="Toggle ${esc(t.title)}" />
-                    <div class="min-w-0 flex-1">
-                      <div class="text-xs sm:text-sm font-medium leading-snug ${t.done ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(t.title)}</div>
-                      <div class="flex items-center gap-1.5 mt-1 flex-wrap text-xs">
-                        <span class="${subjectClass(t.subject)} subj-badge px-1.5 py-0.5 rounded">${esc(t.subject)}</span>
-                        <span class="status-pill-muted px-1.5 py-0.5 rounded">${esc(t.type)}</span>
-                        <span class="text-[var(--muted-foreground)] tabular-nums">${t.duration}h</span>
-                        ${t.priority === "high" ? `<span class="status-pill-error px-1.5 py-0.5 rounded">High</span>` : ""}
+              <div class="space-y-2.5 flex-1 min-h-[84px] p-1 -m-1 drop-zone" data-drop-slot="${slot}">
+                ${sTasks.length ? sTasks.map(t => {
+                  const stageKey = inferStageFromType(t.type);
+                  const ch = t.chapterId ? SYLLABUS.find(x => x.id === t.chapterId) : null;
+                  const cs = ch ? getChapterState(ch.id) : null;
+                  const canSync = ch && stageKey && cs && !cs[stageKey];
+                  const stageLabel = stageKey === "ncert" ? "NCERT" : stageKey === "pyq" ? "PYQs" : "Rev.";
+                  return `
+                    <div class="task-card p-3 rounded-xl glass-item ${t.done ? "opacity-65" : ""}" draggable="true" data-drag-task="${t.id}">
+                      <div class="flex items-start gap-2.5">
+                        <input type="checkbox" class="neet-check mt-0.5 shrink-0" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} aria-label="Toggle ${esc(t.title)}" />
+                        <div class="min-w-0 flex-1">
+                          <div class="text-xs sm:text-sm font-medium leading-snug ${t.done ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(t.title)}</div>
+                          <div class="flex items-center gap-1.5 mt-1.5 flex-wrap text-xs">
+                            <span class="${subjectClass(t.subject)} subj-badge px-1.5 py-0.5 rounded">${esc(t.subject)}</span>
+                            <span class="status-pill-muted px-1.5 py-0.5 rounded">${esc(t.type)}</span>
+                            <span class="text-[var(--muted-foreground)] tabular-nums">${t.duration}h</span>
+                            ${t.priority === "high" ? `<span class="status-pill-error px-1.5 py-0.5 rounded">High</span>` : ""}
+                            ${t.reason ? `<span class="reason-chip px-1.5 py-0.5 rounded">${esc(t.reason)}</span>` : ""}
+                          </div>
+                          <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[var(--card-border)] flex-wrap text-xs">
+                            <div class="flex items-center gap-1">
+                              <button type="button" data-start-task-timer="${t.id}" class="btn-secondary px-2 py-0.5 rounded-md cursor-pointer inline-flex items-center gap-1" title="Start Focus Timer with this block">
+                                ▶ <span>Timer</span>
+                              </button>
+                              ${canSync ? `<button type="button" data-sync-chapter="${ch.id}" data-sync-stage="${stageKey}" class="status-pill-success px-2 py-0.5 rounded-md cursor-pointer" title="Mark ${esc(ch.title)} ${stageLabel} done">✓ ${stageLabel}</button>` : ""}
+                            </div>
+                            <div class="flex items-center gap-0.5">
+                              ${slotIdx > 0 ? `<button type="button" data-move-slot="${t.id}" data-dir="-1" class="btn-ghost px-1.5 py-0.5 rounded cursor-pointer" title="Move to ${SLOTS[slotIdx - 1]}">↑</button>` : ""}
+                              ${slotIdx < 3 ? `<button type="button" data-move-slot="${t.id}" data-dir="1" class="btn-ghost px-1.5 py-0.5 rounded cursor-pointer" title="Move to ${SLOTS[slotIdx + 1]}">↓</button>` : ""}
+                              <button type="button" data-move-tomorrow="${t.id}" class="btn-ghost px-1.5 py-0.5 rounded cursor-pointer" title="Reschedule to next day">→+1d</button>
+                              <button type="button" data-edit-task="${t.id}" class="btn-ghost px-1.5 py-0.5 rounded cursor-pointer" title="Edit">Edit</button>
+                              <button type="button" data-del-task="${t.id}" class="btn-ghost px-1.5 py-0.5 rounded cursor-pointer hover:text-[var(--error)]" title="Delete">✕</button>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                      <button type="button" data-edit-task="${t.id}" class="btn-ghost text-xs px-1.5 py-1 rounded cursor-pointer" title="Edit">Edit</button>
-                      <button type="button" data-del-task="${t.id}" class="btn-ghost text-xs px-1.5 py-1 rounded cursor-pointer hover:text-[var(--error)]" title="Delete">✕</button>
-                    </div>
-                  </div>
-                `).join("") : `<p class="text-xs text-[var(--muted-foreground)] py-3 text-center">No block scheduled</p>`}
+                  `;
+                }).join("") : `<div class="h-full min-h-[76px] flex flex-col items-center justify-center text-xs text-[var(--muted-foreground)] rounded-xl border border-dashed border-[var(--card-border)] py-4 px-2 text-center">
+                  <span>${ui.planFilter === "All" ? "Drop a block here or tap + Add" : "No blocks match filter"}</span>
+                </div>`}
               </div>
             </div>
           `;
@@ -2457,90 +2861,405 @@
       }
 
       function renderWeeklyPlanner() {
-        const [y, m, d] = ui.selectedDate.split("-").map(Number);
-        const dt = new Date(y, m - 1, d);
-        const dayIdx = (dt.getDay() + 6) % 7; // Monday = 0
-        const mondayISO = addDaysISO(ui.selectedDate, -dayIdx);
+        const mondayISO = getMondayISO(ui.selectedDate);
         const sundayISO = addDaysISO(mondayISO, 6);
         const today = toLocalISO();
+        const weekTasks = state.tasks.filter(t => t.date >= mondayISO && t.date <= sundayISO);
+        const weekHrs = weekTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+        const weekDoneHrs = weekTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const weeklyTarget = (state.settings.dailyHours || 8) * 7;
+        const pct = weekHrs > 0 ? Math.round((weekDoneHrs / weekHrs) * 100) : 0;
 
-        let weekHrs = 0;
-        const cols = Array.from({ length: 7 }, (_, i) => {
+        document.getElementById("weekly-heading").textContent = `${formatNiceDate(mondayISO)} – ${formatNiceDate(sundayISO)}`;
+        document.getElementById("weekly-total-hours").textContent = `${weekDoneHrs.toFixed(1)}h done · ${weekHrs.toFixed(1)}h scheduled of ${weeklyTarget.toFixed(0)}h weekly goal (${pct}%)`;
+        renderSubjectBalance(weekTasks, "weekly-balance-bar", "weekly-balance-legend");
+
+        document.getElementById("weekly-grid").innerHTML = Array.from({ length: 7 }, (_, i) => {
           const iso = addDaysISO(mondayISO, i);
           const dayTasks = state.tasks.filter(t => t.date === iso);
           const hrs = dayTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
-          weekHrs += hrs;
+          const dHrs = dayTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+          const dPct = hrs > 0 ? Math.round((dHrs / hrs) * 100) : 0;
           const [yy, mm, dd] = iso.split("-").map(Number);
           const wName = new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { weekday: "short" });
           const isToday = iso === today;
+          const isSun = i === 6;
           return `
-            <div class="surface-card p-3 space-y-2 ${isToday ? "border-[var(--primary)]" : ""}">
-              <button type="button" data-jump-date="${iso}" class="w-full text-left flex items-center justify-between gap-1 pb-2 border-b border-[var(--card-border)] cursor-pointer">
-                <div>
-                  <div class="text-xs font-semibold ${isToday ? "text-[var(--primary)]" : ""}">${wName}</div>
-                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${dd} ${new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { month: "short" })}</div>
-                </div>
-                <span class="text-xs tabular-nums text-[var(--muted-foreground)]">${hrs.toFixed(1)}h</span>
-              </button>
-              <div class="space-y-1.5 min-h-[72px]">
+            <div class="surface-card p-3 space-y-2 flex flex-col ${isToday ? "week-col-active" : ""}">
+              <div class="flex items-start justify-between gap-1 pb-2 border-b border-[var(--card-border)]">
+                <button type="button" data-jump-date="${iso}" class="text-left cursor-pointer min-w-0 flex-1">
+                  <div class="text-xs font-semibold ${isToday ? "text-[var(--link)]" : ""}">${wName}${isSun ? " · Mock" : ""}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${dd} ${new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { month: "short" })} · ${hrs.toFixed(1)}h</div>
+                </button>
+                <button type="button" data-add-day="${iso}" class="btn-ghost text-xs px-1.5 py-0.5 rounded-md cursor-pointer" title="Add block to ${formatNiceDate(iso)}">+</button>
+              </div>
+              <div class="h-1 rounded-full bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded-full ${dPct >= 100 ? "bg-[var(--success)]" : "gemini-bar"}" style="width:${dPct}%"></div>
+              </div>
+              <div class="space-y-1.5 flex-1 min-h-[78px]">
                 ${dayTasks.map(t => `
-                  <div class="p-2 rounded-md glass-item text-xs ${t.done ? "opacity-60" : ""}">
+                  <button type="button" data-edit-task="${t.id}" class="w-full text-left p-2 rounded-lg glass-item text-xs cursor-pointer ${t.done ? "opacity-60" : ""}">
                     <div class="flex items-center gap-1.5">
                       <span class="${subjectClass(t.subject)} w-2 h-2 rounded-full subj-dot shrink-0"></span>
                       <span class="font-medium truncate ${t.done ? "line-through" : ""}">${esc(t.title)}</span>
                     </div>
-                    <div class="text-[var(--muted-foreground)] mt-0.5 tabular-nums">${t.slot} · ${t.duration}h</div>
-                  </div>
-                `).join("") || `<p class="text-xs text-[var(--muted-foreground)] py-2 text-center">—</p>`}
+                    <div class="text-[var(--muted-foreground)] mt-0.5 tabular-nums">${t.slot.slice(0, 3)} · ${t.duration}h</div>
+                  </button>
+                `).join("") || `<p class="text-xs text-[var(--muted-foreground)] py-3 text-center">Free</p>`}
               </div>
             </div>
           `;
         }).join("");
+      }
 
-        document.getElementById("weekly-heading").textContent = `${formatNiceDate(mondayISO)} – ${formatNiceDate(sundayISO)}`;
-        document.getElementById("weekly-total-hours").textContent = `${weekHrs.toFixed(1)}h total scheduled`;
-        document.getElementById("weekly-grid").innerHTML = cols;
+      /* ------------------------------------------------------------------
+       * Intelligent Adaptive Auto-Scheduler Engine
+       * ------------------------------------------------------------------ */
+      function analyzeNeetSignals() {
+        const today = toLocalISO();
+        const phase = getExamPhase();
+        // 1. Mock test subject percentages (from up to 3 most recent full tests)
+        const recentMocks = [...state.mocks]
+          .filter(m => m.type === "Full Syllabus")
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(-3);
+        const mockAvgPct = { Physics: null, Chemistry: null, Botany: null, Zoology: null };
+        if (recentMocks.length) {
+          SUBJECTS.forEach((s, idx) => {
+            const k = ["p", "c", "b", "z"][idx];
+            const sum = recentMocks.reduce((acc, m) => acc + scoreMock(m)[k], 0);
+            mockAvgPct[s] = Math.round((sum / (recentMocks.length * 180)) * 100);
+          });
+        }
+        // 2. Unfixed Mistake Notebook count by subject
+        const mistakeCount = { Physics: 0, Chemistry: 0, Botany: 0, Zoology: 0 };
+        state.mistakes.filter(e => !e.fixed).forEach(e => {
+          if (mistakeCount[e.subject] !== undefined) mistakeCount[e.subject]++;
+        });
+        // 3. Overdue revisions & weak chapters
+        let overdueRev = 0, weakCh = 0;
+        SYLLABUS.forEach(ch => {
+          const cs = getChapterState(ch.id);
+          if (cs.nextRev && cs.nextRev <= today) overdueRev++;
+          if (cs.confidence === "weak") weakCh++;
+        });
+        // Find weakest mock subject
+        const rankedMocks = SUBJECTS.filter(s => mockAvgPct[s] !== null).sort((a, b) => mockAvgPct[a] - mockAvgPct[b]);
+        return {
+          phase,
+          mockAvgPct,
+          weakestSubject: rankedMocks[0] || null,
+          strongestSubject: rankedMocks[rankedMocks.length - 1] || null,
+          mistakeCount,
+          unfixedMistakes: Object.values(mistakeCount).reduce((a, b) => a + b, 0),
+          overdueRev,
+          weakCh
+        };
+      }
+
+      function computeDurations(dailyHours, count) {
+        const roundHalf = x => Math.max(0.5, Math.round(x * 2) / 2);
+        if (count === 3) {
+          const a = roundHalf(dailyHours * 0.38);
+          const b = roundHalf(dailyHours * 0.35);
+          const c = Math.max(0.5, roundHalf(dailyHours - a - b));
+          return [a, b, c];
+        }
+        // 4 slots: Morning (30%), Afternoon (27%), Evening (25%), Night (18%)
+        const m = roundHalf(dailyHours * 0.30);
+        const a = roundHalf(dailyHours * 0.27);
+        const e = roundHalf(dailyHours * 0.25);
+        const n = Math.max(0.5, roundHalf(dailyHours - m - a - e));
+        return [m, a, e, n];
+      }
+
+      function buildSmartSchedule(opts) {
+        const { scope, strategy, dailyHours, includeSundayMock, mode, anchorDate } = opts;
+        const signals = analyzeNeetSignals();
+        const phaseKey = signals.phase.key;
+        const today = toLocalISO();
+
+        // Dates to generate
+        let dates = [];
+        if (scope === "day") dates = [anchorDate];
+        else if (scope === "week") {
+          const mon = getMondayISO(anchorDate);
+          dates = Array.from({ length: 7 }, (_, i) => addDaysISO(mon, i));
+        } else {
+          const mon = getMondayISO(anchorDate);
+          const sun = addDaysISO(mon, 6);
+          let cur = anchorDate;
+          while (cur <= sun && dates.length < 7) {
+            dates.push(cur);
+            cur = addDaysISO(cur, 1);
+          }
+        }
+
+        // Compute adaptive subject priority weights
+        const subjWeight = { Physics: 1.0, Chemistry: 1.0, Botany: 1.0, Zoology: 1.0 };
+        if (strategy === "adaptive" || strategy === "weak") {
+          const mockVals = SUBJECTS.map(s => signals.mockAvgPct[s]).filter(v => v !== null);
+          const avgAll = mockVals.length ? mockVals.reduce((a, b) => a + b, 0) / mockVals.length : 0;
+          SUBJECTS.forEach(s => {
+            if (signals.mockAvgPct[s] !== null) {
+              const gap = (avgAll - signals.mockAvgPct[s]) / 100; // positive if below average
+              subjWeight[s] += Math.max(-0.2, Math.min(0.9, gap * (strategy === "weak" ? 3.2 : 2.2)));
+            }
+            subjWeight[s] += Math.min(0.7, signals.mistakeCount[s] * 0.22);
+          });
+        }
+
+        const usedChapterCount = {};
+        const scheduledSubjRecent = { Physics: 0, Chemistry: 0, Botany: 0, Zoology: 0 };
+
+        // Pre-penalize chapters already planned within ±2 days
+        const adjacentSet = new Set();
+        state.tasks.forEach(t => {
+          if (t.chapterId && dates.some(d => Math.abs(diffDays(d, t.date)) <= 2)) {
+            adjacentSet.add(t.chapterId);
+          }
+        });
+
+        function scoreChapter(ch, dateISO, desiredSubj = null, onlyRevOrPyq = false) {
+          const cs = getChapterState(ch.id);
+          let score = 10;
+          let reasons = [];
+
+          if (desiredSubj && ch.subject !== desiredSubj) return { score: -999, reason: "" };
+          const allDone = cs.ncert && cs.pyq && cs.rev;
+          if (onlyRevOrPyq && !cs.ncert && !allDone) score -= 18;
+
+          // Subject weight boost
+          score *= subjWeight[ch.subject];
+
+          // Overdue spaced revision
+          if (cs.nextRev && cs.nextRev <= dateISO) {
+            const overDays = Math.min(20, Math.max(0, diffDays(cs.nextRev, dateISO)));
+            score += (strategy === "revision" ? 58 : 42) + overDays;
+            reasons.push(overDays > 0 ? `Overdue rev (${overDays}d)` : "Rev due today");
+          }
+
+          // Weak confidence
+          if (cs.confidence === "weak") {
+            score += strategy === "weak" ? 55 : 34;
+            reasons.push("Weak area");
+          }
+
+          // High yield boost
+          if (ch.weight === "High") {
+            score += phaseKey === "sprint" ? 30 : 20;
+            if (!reasons.length || reasons.includes("Weak area")) reasons.push("High yield");
+          } else if (ch.weight === "Medium") score += 9;
+
+          // Incomplete stage priority
+          if (!allDone) {
+            if (phaseKey === "build") {
+              if (!cs.ncert) { score += 18; if (!reasons.length) reasons.push("NCERT pending"); }
+              else if (!cs.pyq) { score += 15; if (!reasons.length) reasons.push("PYQs pending"); }
+              else if (!cs.rev) { score += 10; if (!reasons.length) reasons.push("Needs 1st rev"); }
+            } else if (phaseKey === "practice") {
+              if (cs.ncert && !cs.pyq) { score += 22; if (!reasons.length) reasons.push("PYQ sprint"); }
+              else if (!cs.rev) { score += 18; if (!reasons.length) reasons.push("Revision pending"); }
+              else if (!cs.ncert) { score += 14; if (!reasons.length) reasons.push("NCERT gap"); }
+            } else {
+              if (!cs.rev) { score += 26; if (!reasons.length) reasons.push("Final rev"); }
+              else if (!cs.pyq) { score += 18; if (!reasons.length) reasons.push("PYQ drill"); }
+            }
+          } else {
+            score -= 22;
+          }
+
+          // Mock weakness callout
+          if (signals.weakestSubject === ch.subject && strategy !== "balanced" && reasons.length < 2) {
+            reasons.push(`Boost ${ch.subject.slice(0, 3)}`);
+          }
+
+          // Unfixed mistakes matching subject
+          if (signals.mistakeCount[ch.subject] > 0 && !reasons.length) {
+            reasons.push("Error-prone subj.");
+          }
+
+          // Anti-repetition penalty
+          const repeats = usedChapterCount[ch.id] || 0;
+          if (repeats > 0) score -= repeats * 75;
+          if (adjacentSet.has(ch.id) && mode === "fill") score -= 50;
+
+          // Balance across subjects slightly
+          score -= scheduledSubjRecent[ch.subject] * 4;
+
+          return { score, reason: reasons.slice(0, 2).join(" · ") || "Balanced PCB" };
+        }
+
+        function pickBest(dateISO, subj, onlyRevOrPyq = false) {
+          let best = null;
+          SYLLABUS.forEach(ch => {
+            const { score, reason } = scoreChapter(ch, dateISO, subj, onlyRevOrPyq);
+            if (!best || score > best.score) best = { ch, score, reason };
+          });
+          if (best && best.ch) {
+            usedChapterCount[best.ch.id] = (usedChapterCount[best.ch.id] || 0) + 1;
+            scheduledSubjRecent[best.ch.subject]++;
+          }
+          return best;
+        }
+
+        function pickActivityType(ch, slot) {
+          const cs = getChapterState(ch.id);
+          if (slot === "Night") return "Revision";
+          if (!cs.ncert) return "NCERT Reading";
+          if (!cs.pyq) return slot === "Afternoon" ? "PYQs" : "MCQ Practice";
+          if (signals.mistakeCount[ch.subject] > 0 && slot === "Evening") return "Error Analysis";
+          return slot === "Afternoon" ? "PYQs" : "Revision";
+        }
+
+        function formatTitle(ch, type) {
+          if (type === "NCERT Reading") return `${ch.title} — NCERT deep read & highlights`;
+          if (type === "PYQs") return `${ch.title} — PYQs (2018–2026) & timed drill`;
+          if (type === "MCQ Practice") return `${ch.title} — 45 MCQs + speed check`;
+          if (type === "Error Analysis") return `${ch.title} — mistake review & trap check`;
+          return `${ch.title} — active spaced revision`;
+        }
+
+        const planned = [];
+        dates.forEach((dateISO, dIdx) => {
+          const existingDay = state.tasks.filter(t => t.date === dateISO);
+          const occupiedSlots = new Set(
+            (mode === "replace" ? existingDay.filter(t => t.done) : existingDay).map(t => t.slot)
+          );
+
+          const isSun = isSundayISO(dateISO);
+          const dayBlocks = [];
+
+          if (isSun && includeSundayMock) {
+            const revPick = pickBest(dateISO, null, true);
+            const errSubj = signals.weakestSubject || "Physics";
+            const errPick = pickBest(dateISO, errSubj, false);
+            dayBlocks.push(
+              { slot: "Morning", subject: revPick.ch.subject, chapterId: revPick.ch.id, type: "Revision", title: `${revPick.ch.title} — pre-mock formula/NCERT scan`, duration: Math.min(2, Math.max(1, Math.round(dailyHours * 0.22 * 2) / 2)), priority: "high", reason: "Pre-mock warm-up" },
+              { slot: "Afternoon", subject: "Botany", chapterId: "", type: "Mock Test", title: "Full Syllabus NEET Mock Test (2:00–5:00 PM)", duration: 3, priority: "high", reason: "Sunday NEET slot" },
+              { slot: "Evening", subject: errSubj, chapterId: errPick.ch.id, type: "Error Analysis", title: `Mock autopsy & negative-marks review (${errSubj} focus)`, duration: 1.5, priority: "high", reason: "Fix −1 errors" }
+            );
+          } else {
+            const useThree = dailyHours < 4.5;
+            const durs = computeDurations(dailyHours, useThree ? 3 : 4);
+            // Subject sequence rotated smoothly with weakness weighting
+            const orderSubjs = strategy === "balanced"
+              ? [dIdx % 2 === 0 ? "Botany" : "Zoology", "Physics", "Chemistry", dIdx % 2 === 0 ? "Zoology" : "Botany"]
+              : (() => {
+                  const sorted = [...SUBJECTS].sort((a, b) => (subjWeight[b] - scheduledSubjRecent[b] * 0.08) - (subjWeight[a] - scheduledSubjRecent[a] * 0.08));
+                  const bioAlt = dIdx % 2 === 0 ? "Botany" : "Zoology";
+                  return [
+                    sorted[0],
+                    sorted[1] === sorted[0] ? bioAlt : sorted[1],
+                    sorted[2],
+                    sorted[3]
+                  ];
+                })();
+
+            const slotsToUse = useThree ? ["Morning", "Afternoon", "Night"] : SLOTS;
+            slotsToUse.forEach((slot, sIdx) => {
+              const onlyRev = slot === "Night" || strategy === "revision";
+              const best = pickBest(dateISO, orderSubjs[sIdx], onlyRev);
+              if (!best || !best.ch) return;
+              const type = slot === "Night" ? "Revision" : pickActivityType(best.ch, slot);
+              dayBlocks.push({
+                slot,
+                subject: best.ch.subject,
+                chapterId: best.ch.id,
+                type,
+                title: formatTitle(best.ch, type),
+                duration: durs[sIdx],
+                priority: best.ch.weight === "High" || getChapterState(best.ch.id).confidence === "weak" ? "high" : "normal",
+                reason: best.reason
+              });
+            });
+          }
+
+          dayBlocks.forEach(b => {
+            if (!occupiedSlots.has(b.slot)) {
+              planned.push({ id: uid("t"), date: dateISO, done: false, ...b });
+            }
+          });
+        });
+
+        return { dates, planned, signals };
+      }
+
+      function renderAutoPlanPreview() {
+        const opts = {
+          scope: document.getElementById("ap-scope").value,
+          strategy: document.getElementById("ap-strategy").value,
+          dailyHours: Number(document.getElementById("ap-hours").value) || 8,
+          mode: document.getElementById("ap-mode").value,
+          includeSundayMock: document.getElementById("ap-sunday-mock").checked,
+          anchorDate: ui.selectedDate
+        };
+        document.getElementById("ap-hours-readout").textContent = `${opts.dailyHours.toFixed(1)} hrs / day`;
+        const result = buildSmartSchedule(opts);
+        ui.pendingAutoPlan = { opts, ...result };
+
+        // Diagnostics box
+        const s = result.signals;
+        const mockLine = s.weakestSubject
+          ? `Mock gap detected: <strong>${s.weakestSubject}</strong> (${s.mockAvgPct[s.weakestSubject]}%) vs <strong>${s.strongestSubject}</strong> (${s.mockAvgPct[s.strongestSubject]}%) — weighting ${s.weakestSubject} higher.`
+          : `No full mock scores yet — using NEET marks weightage (Bio 50%, Phy 25%, Chem 25%) and chapter flags.`;
+        document.getElementById("ap-insights").innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-1.5">
+            <span class="font-semibold text-[var(--foreground)]">Smart Diagnostics</span>
+            <span class="reason-chip px-2 py-0.5 rounded-full tabular-nums">${s.phase.label}${s.phase.daysLeft > 0 ? ` · ${s.phase.daysLeft}d to NEET` : ""}</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">${mockLine}</p>
+          <p class="text-[var(--muted-foreground)] tabular-nums">Attention queue: <strong class="text-[var(--foreground)]">${s.overdueRev}</strong> overdue revisions · <strong class="text-[var(--foreground)]">${s.weakCh}</strong> weak chapters · <strong class="text-[var(--foreground)]">${s.unfixedMistakes}</strong> unfixed mistakes.</p>
+        `;
+
+        const totHrs = result.planned.reduce((a, b) => a + b.duration, 0);
+        document.getElementById("ap-preview-summary").textContent = `${result.planned.length} blocks · ${totHrs.toFixed(1)}h across ${result.dates.length} day${result.dates.length > 1 ? "s" : ""}`;
+        const prev = document.getElementById("ap-preview");
+        if (!result.planned.length) {
+          prev.innerHTML = `<div class="surface-subtle p-4 text-xs text-[var(--muted-foreground)] text-center">All slots in the selected range already have blocks. Switch "Existing Blocks" to <strong>Replace incomplete blocks</strong> to regenerate.</div>`;
+          document.getElementById("btn-ap-apply").disabled = true;
+          document.getElementById("btn-ap-apply").classList.add("opacity-50");
+        } else {
+          document.getElementById("btn-ap-apply").disabled = false;
+          document.getElementById("btn-ap-apply").classList.remove("opacity-50");
+          const byDate = {};
+          result.planned.forEach(b => { (byDate[b.date] ||= []).push(b); });
+          prev.innerHTML = Object.entries(byDate).map(([d, list]) => `
+            <div class="surface-subtle p-2.5 space-y-1.5">
+              <div class="text-xs font-semibold flex justify-between">
+                <span>${formatNiceDate(d)}${isSundayISO(d) ? " · Sun" : ""}</span>
+                <span class="text-[var(--muted-foreground)] tabular-nums">${list.reduce((a, x) => a + x.duration, 0).toFixed(1)}h</span>
+              </div>
+              ${list.map(b => `
+                <div class="flex items-start justify-between gap-2 text-xs py-1 border-t border-[var(--card-border)]">
+                  <div class="min-w-0">
+                    <div class="font-medium truncate">${esc(b.title)}</div>
+                    <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                      <span class="${subjectClass(b.subject)} subj-badge px-1.5 py-0.5 rounded">${b.subject}</span>
+                      <span class="text-[var(--muted-foreground)]">${b.slot} · ${b.duration}h</span>
+                      <span class="reason-chip px-1.5 py-0.5 rounded">${esc(b.reason)}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `).join("");
+        }
+      }
+
+      function openAutoPlanModal(defaultScope = "day") {
+        document.getElementById("ap-scope").value = defaultScope;
+        document.getElementById("ap-hours").value = String(Math.max(3, Math.min(14, state.settings.dailyHours || 8)));
+        document.getElementById("ap-strategy").value = "adaptive";
+        document.getElementById("ap-mode").value = "fill";
+        document.getElementById("ap-sunday-mock").checked = true;
+        renderAutoPlanPreview();
+        openModal("modal-autoplan");
       }
 
       function autoPlanDay(dateISO) {
-        const pick = (subj) => {
-          const candidates = SYLLABUS.filter(ch => ch.subject === subj)
-            .map(ch => ({ ch, cs: getChapterState(ch.id) }))
-            .filter(({ cs }) => !(cs.ncert && cs.pyq && cs.rev));
-          if (!candidates.length) return SYLLABUS.find(ch => ch.subject === subj);
-          candidates.sort((a, b) => {
-            const score = x => (x.cs.confidence === "weak" ? -4 : 0) + (x.ch.weight === "High" ? -2 : 0) + (x.cs.ncert ? -1 : 0);
-            return score(a) - score(b);
-          });
-          return candidates[0].ch;
-        };
-
-        const bio = pick(Math.random() > 0.5 ? "Botany" : "Zoology");
-        const phy = pick("Physics");
-        const chem = pick("Chemistry");
-        const revDue = SYLLABUS.find(ch => {
-          const cs = getChapterState(ch.id);
-          return cs.nextRev && cs.nextRev <= dateISO;
-        }) || pick("Zoology");
-
-        const existing = state.tasks.filter(t => t.date === dateISO).map(t => t.slot);
-        const candidates = [
-          { slot: "Morning", subject: bio.subject, type: "NCERT Reading", title: `${bio.title} — NCERT + annotations`, duration: 2, priority: "high" },
-          { slot: "Afternoon", subject: phy.subject, type: "PYQs", title: `${phy.title} — PYQs & numerical drill`, duration: 2, priority: "high" },
-          { slot: "Evening", subject: chem.subject, type: "MCQ Practice", title: `${chem.title} — 45 MCQs + concept check`, duration: 1.5, priority: "normal" },
-          { slot: "Night", subject: revDue.subject, type: "Revision", title: `${revDue.title} — spaced revision`, duration: 1, priority: "high" }
-        ];
-
-        let added = 0;
-        candidates.forEach(c => {
-          if (!existing.includes(c.slot)) {
-            state.tasks.push({ id: uid("t"), date: dateISO, done: false, ...c });
-            added++;
-          }
-        });
-        saveState();
-        renderActiveTab();
-        showToast(added > 0 ? `Added ${added} balanced PCB study blocks for ${formatNiceDate(dateISO)}.` : "All 4 time slots already have blocks scheduled!");
+        ui.selectedDate = dateISO;
+        openAutoPlanModal("day");
       }
 
       /* ------------------------------------------------------------------
@@ -2955,11 +3674,23 @@
         openModal("modal-chapter");
       }
 
+      function populateTaskChapterSelect() {
+        const sel = document.getElementById("task-chapter");
+        if (!sel || sel.options.length > 1) return;
+        sel.innerHTML = `<option value="">— None —</option>` + SUBJECTS.map(subj => {
+          const opts = SYLLABUS.filter(c => c.subject === subj)
+            .map(c => `<option value="${c.id}">${esc(c.title)} (${c.cls}th)</option>`).join("");
+          return `<optgroup label="${subj}">${opts}</optgroup>`;
+        }).join("");
+      }
+
       function openTaskModal(opts = {}) {
+        populateTaskChapterSelect();
         const editing = opts.editId ? state.tasks.find(t => t.id === opts.editId) : null;
         document.getElementById("modal-task-title").textContent = editing ? "Edit Study Block" : "Add Study Block";
         document.getElementById("task-edit-id").value = editing ? editing.id : "";
         document.getElementById("task-title").value = editing ? editing.title : "";
+        document.getElementById("task-chapter").value = editing ? (editing.chapterId || "") : "";
         document.getElementById("task-date").value = editing ? editing.date : (opts.date || ui.selectedDate || toLocalISO());
         document.getElementById("task-slot").value = editing ? editing.slot : (opts.slot || "Morning");
         document.getElementById("task-subject").value = editing ? editing.subject : "Physics";
@@ -3107,8 +3838,103 @@
           ui.selectedDate = toLocalISO();
           renderPlanner();
         });
-        document.getElementById("btn-planner-autoplan").addEventListener("click", () => autoPlanDay(ui.selectedDate));
+        document.getElementById("btn-planner-autoplan").addEventListener("click", () => openAutoPlanModal(ui.plannerView === "weekly" ? "week" : "day"));
+        document.getElementById("btn-weekly-autoplan").addEventListener("click", () => openAutoPlanModal("week"));
         document.getElementById("btn-open-add-task").addEventListener("click", () => openTaskModal({ date: ui.selectedDate }));
+
+        document.querySelectorAll("[data-plan-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ui.planFilter = btn.dataset.planFilter;
+            renderDailyPlanner();
+          });
+        });
+
+        document.getElementById("btn-carryover-move").addEventListener("click", () => {
+          const today = toLocalISO();
+          const prevSnapshot = state.tasks.map(t => ({ ...t }));
+          let moved = 0;
+          state.tasks.forEach(t => {
+            if (!t.done && t.date < today && t.date >= addDaysISO(today, -3)) {
+              t.date = today;
+              moved++;
+            }
+          });
+          saveState();
+          renderActiveTab();
+          showToast(`Moved ${moved} unfinished block${moved > 1 ? "s" : ""} to today.`, () => {
+            state.tasks = prevSnapshot;
+            saveState();
+            renderActiveTab();
+          });
+        });
+
+        document.getElementById("btn-carryover-dismiss").addEventListener("click", () => {
+          ui.carryoverDismissedFor = toLocalISO();
+          renderCarryoverBanner();
+        });
+
+        document.getElementById("btn-clear-day").addEventListener("click", () => {
+          const date = ui.selectedDate;
+          const toClear = state.tasks.filter(t => t.date === date && !t.done);
+          if (!toClear.length) { showToast("No incomplete blocks to clear on this day."); return; }
+          const prevSnapshot = state.tasks.map(t => ({ ...t }));
+          state.tasks = state.tasks.filter(t => !(t.date === date && !t.done));
+          saveState();
+          renderActiveTab();
+          showToast(`Cleared ${toClear.length} incomplete block${toClear.length > 1 ? "s" : ""}.`, () => {
+            state.tasks = prevSnapshot;
+            saveState();
+            renderActiveTab();
+          });
+        });
+
+        document.getElementById("quick-add-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const title = document.getElementById("qa-title").value.trim();
+          if (!title) return;
+          state.tasks.push({
+            id: uid("t"),
+            date: ui.selectedDate,
+            slot: document.getElementById("qa-slot").value,
+            subject: document.getElementById("qa-subject").value,
+            type: "Revision",
+            title,
+            duration: Number(document.getElementById("qa-duration").value) || 1.5,
+            priority: "normal",
+            done: false
+          });
+          document.getElementById("qa-title").value = "";
+          saveState();
+          renderActiveTab();
+          showToast("Study block added.");
+        });
+
+        // Smart Auto-Plan modal live updates & submit
+        ["ap-scope", "ap-strategy", "ap-hours", "ap-mode", "ap-sunday-mock"].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener("input", renderAutoPlanPreview);
+          el.addEventListener("change", renderAutoPlanPreview);
+        });
+
+        document.getElementById("form-autoplan").addEventListener("submit", e => {
+          e.preventDefault();
+          if (!ui.pendingAutoPlan || !ui.pendingAutoPlan.planned.length) return;
+          const prevSnapshot = state.tasks.map(t => ({ ...t }));
+          const { opts, dates, planned } = ui.pendingAutoPlan;
+          if (opts.mode === "replace") {
+            const dSet = new Set(dates);
+            state.tasks = state.tasks.filter(t => !(dSet.has(t.date) && !t.done));
+          }
+          planned.forEach(p => state.tasks.push({ ...p, id: uid("t") }));
+          saveState();
+          closeModal("modal-autoplan");
+          renderActiveTab();
+          showToast(`Scheduled ${planned.length} smart blocks across ${dates.length} day${dates.length > 1 ? "s" : ""}.`, () => {
+            state.tasks = prevSnapshot;
+            saveState();
+            renderActiveTab();
+          });
+        });
 
         // Mocks toolbar
         document.getElementById("btn-chart-total").addEventListener("click", () => { ui.mockChartMode = "total"; renderMocks(); });
@@ -3177,6 +4003,7 @@
             date: toLocalISO(),
             slot: "Evening",
             subject: ch.subject,
+            chapterId: ch.id,
             type: "Revision",
             title: `${ch.title} — revision & PYQ check`,
             duration: 1.5,
@@ -3189,12 +4016,24 @@
           showToast(`Added "${ch.title}" to today's schedule.`);
         });
 
+        document.getElementById("task-chapter").addEventListener("change", e => {
+          const ch = SYLLABUS.find(c => c.id === e.target.value);
+          if (!ch) return;
+          document.getElementById("task-subject").value = ch.subject;
+          const titleEl = document.getElementById("task-title");
+          if (!titleEl.value.trim()) {
+            const type = document.getElementById("task-type").value;
+            titleEl.value = `${ch.title} — ${type.toLowerCase()}`;
+          }
+        });
+
         // Task modal submit
         document.getElementById("form-task").addEventListener("submit", e => {
           e.preventDefault();
           const editId = document.getElementById("task-edit-id").value;
           const payload = {
             title: document.getElementById("task-title").value.trim(),
+            chapterId: document.getElementById("task-chapter").value || "",
             date: document.getElementById("task-date").value,
             slot: document.getElementById("task-slot").value,
             subject: document.getElementById("task-subject").value,
@@ -3357,13 +4196,69 @@
             openChapterModal(target.dataset.openChapter);
           } else if (target.dataset.addSlot) {
             openTaskModal({ date: ui.selectedDate, slot: target.dataset.addSlot });
+          } else if (target.dataset.addDay) {
+            openTaskModal({ date: target.dataset.addDay, slot: "Morning" });
+          } else if (target.dataset.selectDay) {
+            ui.selectedDate = target.dataset.selectDay;
+            renderPlanner();
+          } else if (target.dataset.startTaskTimer) {
+            const t = state.tasks.find(x => x.id === target.dataset.startTaskTimer);
+            if (!t) return;
+            pauseTimer();
+            const mins = Math.max(5, Math.min(360, Math.round(Number(t.duration || 1) * 60)));
+            document.getElementById("timer-custom-min").value = String(mins);
+            document.getElementById("timer-subject").value = t.type === "Mock Test" ? "Full Mock" : t.subject;
+            document.getElementById("timer-label").value = t.title;
+            setTimerMode(t.type === "Mock Test" && mins === 180 ? "mock" : "custom");
+            switchTab("timer");
+            showToast(`Timer ready: ${mins} min · ${t.subject}`);
+          } else if (target.dataset.syncChapter) {
+            const chId = target.dataset.syncChapter;
+            const stage = target.dataset.syncStage;
+            if (!state.chapters[chId]) state.chapters[chId] = { ncert: false, pyq: false, rev: false, confidence: "none", notes: "", nextRev: "" };
+            state.chapters[chId][stage] = true;
+            if (stage === "rev") state.chapters[chId].nextRev = addDaysISO(toLocalISO(), 7);
+            saveState();
+            renderActiveTab();
+            const ch = SYLLABUS.find(x => x.id === chId);
+            const lbl = stage === "ncert" ? "NCERT" : stage === "pyq" ? "PYQs" : "Revision (+7d next)";
+            showToast(`${ch ? ch.title : "Chapter"}: marked ${lbl} done!`);
+          } else if (target.dataset.moveSlot) {
+            const t = state.tasks.find(x => x.id === target.dataset.moveSlot);
+            if (!t) return;
+            const idx = SLOTS.indexOf(t.slot) + Number(target.dataset.dir || 0);
+            if (idx >= 0 && idx < SLOTS.length) {
+              t.slot = SLOTS[idx];
+              saveState();
+              renderDailyPlanner();
+            }
+          } else if (target.dataset.moveTomorrow) {
+            const t = state.tasks.find(x => x.id === target.dataset.moveTomorrow);
+            if (!t) return;
+            const prevDate = t.date;
+            t.date = addDaysISO(t.date, 1);
+            saveState();
+            renderActiveTab();
+            showToast(`Moved to ${formatNiceDate(t.date)}.`, () => {
+              t.date = prevDate;
+              saveState();
+              renderActiveTab();
+            });
           } else if (target.dataset.editTask) {
             openTaskModal({ editId: target.dataset.editTask });
           } else if (target.dataset.delTask) {
+            const removed = state.tasks.find(t => t.id === target.dataset.delTask);
+            const idx = state.tasks.findIndex(t => t.id === target.dataset.delTask);
             state.tasks = state.tasks.filter(t => t.id !== target.dataset.delTask);
             saveState();
             renderActiveTab();
-            showToast("Study block deleted.");
+            if (removed) {
+              showToast("Study block deleted.", () => {
+                state.tasks.splice(Math.max(0, idx), 0, removed);
+                saveState();
+                renderActiveTab();
+              });
+            }
           } else if (target.dataset.jumpDate) {
             ui.selectedDate = target.dataset.jumpDate;
             ui.plannerView = "daily";
@@ -3383,6 +4278,47 @@
             renderTimerPanel();
             renderHeader();
           }
+        });
+
+        // HTML5 Drag & Drop between daily time slots
+        document.body.addEventListener("dragstart", e => {
+          const card = e.target.closest("[data-drag-task]");
+          if (!card) return;
+          ui.dragTaskId = card.dataset.dragTask;
+          card.classList.add("dragging");
+          try { e.dataTransfer.setData("text/plain", ui.dragTaskId); e.dataTransfer.effectAllowed = "move"; } catch (err) {}
+        });
+        document.body.addEventListener("dragend", e => {
+          const card = e.target.closest("[data-drag-task]");
+          if (card) card.classList.remove("dragging");
+          ui.dragTaskId = null;
+          document.querySelectorAll(".drop-zone-active").forEach(z => z.classList.remove("drop-zone-active"));
+        });
+        document.body.addEventListener("dragover", e => {
+          const zone = e.target.closest("[data-drop-slot]");
+          if (!zone || !ui.dragTaskId) return;
+          e.preventDefault();
+          try { e.dataTransfer.dropEffect = "move"; } catch (err) {}
+          zone.classList.add("drop-zone-active");
+        });
+        document.body.addEventListener("dragleave", e => {
+          const zone = e.target.closest("[data-drop-slot]");
+          if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove("drop-zone-active");
+        });
+        document.body.addEventListener("drop", e => {
+          const zone = e.target.closest("[data-drop-slot]");
+          if (!zone) return;
+          e.preventDefault();
+          zone.classList.remove("drop-zone-active");
+          const taskId = ui.dragTaskId || (e.dataTransfer && e.dataTransfer.getData("text/plain"));
+          const t = state.tasks.find(x => x.id === taskId);
+          if (t && t.slot !== zone.dataset.dropSlot) {
+            t.slot = zone.dataset.dropSlot;
+            saveState();
+            renderDailyPlanner();
+            showToast(`Moved to ${t.slot}.`);
+          }
+          ui.dragTaskId = null;
         });
 
         document.body.addEventListener("change", e => {
