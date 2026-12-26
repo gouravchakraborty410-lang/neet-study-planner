@@ -35,82 +35,35 @@
       --chart-5: #7c67cb;
       --chart-6: #64748b;
     }
-
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --background: #0b0e15;
-        --content: #161b26;
-        --card: #121722;
-        --sidebar: #0e121b;
-        --border: #263042;
-        --card-border: #1e2636;
-        --foreground: #edf1f8;
-        --muted-foreground: #93a1b8;
-        --placeholder: #6a7890;
-        --code-foreground: #8eb4ff;
-        --primary: #669df6;
-        --primary-foreground: #091326;
-        --secondary: #1b2230;
-        --secondary-foreground: #e6ecf5;
-        --accent: #1a253a;
-        --link: #7fb0fb;
-        --success: #34c283;
-        --warning: #f0a846;
-        --error: #f06e7a;
-        --chart-1: #669df6;
-        --chart-2: #f5a642;
-        --chart-3: #4ade80;
-        --chart-4: #f07ea3;
-        --chart-5: #a78bfa;
-        --chart-6: #94a3b8;
+        --background: #0b0e15; --content: #161b26; --card: #121722; --sidebar: #0e121b;
+        --border: #263042; --card-border: #1e2636; --foreground: #edf1f8; --muted-foreground: #93a1b8;
+        --placeholder: #6a7890; --code-foreground: #8eb4ff; --primary: #669df6; --primary-foreground: #091326;
+        --secondary: #1b2230; --secondary-foreground: #e6ecf5; --accent: #1a253a; --link: #7fb0fb;
+        --success: #34c283; --warning: #f0a846; --error: #f06e7a;
+        --chart-1: #669df6; --chart-2: #f5a642; --chart-3: #4ade80; --chart-4: #f07ea3; --chart-5: #a78bfa; --chart-6: #94a3b8;
       }
       :root:not([data-theme="light"]) .aurora-orb { opacity: 0.22; }
       :root:not([data-theme="light"]) .aurora-orb-rose { opacity: 0.16; }
       :root:not([data-theme="light"]) .surface-card {
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.10),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-          0 16px 38px -16px rgba(0, 0, 0, 0.58);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.03), 0 16px 38px -16px rgba(0,0,0,0.58);
       }
     }
-
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --background: #0b0e15;
-      --content: #161b26;
-      --card: #121722;
-      --sidebar: #0e121b;
-      --border: #263042;
-      --card-border: #1e2636;
-      --foreground: #edf1f8;
-      --muted-foreground: #93a1b8;
-      --placeholder: #6a7890;
-      --code-foreground: #8eb4ff;
-      --primary: #669df6;
-      --primary-foreground: #091326;
-      --secondary: #1b2230;
-      --secondary-foreground: #e6ecf5;
-      --accent: #1a253a;
-      --link: #7fb0fb;
-      --success: #34c283;
-      --warning: #f0a846;
-      --error: #f06e7a;
-      --chart-1: #669df6;
-      --chart-2: #f5a642;
-      --chart-3: #4ade80;
-      --chart-4: #f07ea3;
-      --chart-5: #a78bfa;
-      --chart-6: #94a3b8;
+      --background: #0b0e15; --content: #161b26; --card: #121722; --sidebar: #0e121b;
+      --border: #263042; --card-border: #1e2636; --foreground: #edf1f8; --muted-foreground: #93a1b8;
+      --placeholder: #6a7890; --code-foreground: #8eb4ff; --primary: #669df6; --primary-foreground: #091326;
+      --secondary: #1b2230; --secondary-foreground: #e6ecf5; --accent: #1a253a; --link: #7fb0fb;
+      --success: #34c283; --warning: #f0a846; --error: #f06e7a;
+      --chart-1: #669df6; --chart-2: #f5a642; --chart-3: #4ade80; --chart-4: #f07ea3; --chart-5: #a78bfa; --chart-6: #94a3b8;
     }
-
     :root[data-theme="dark"] .aurora-orb { opacity: 0.22; }
     :root[data-theme="dark"] .aurora-orb-rose { opacity: 0.16; }
     :root[data-theme="dark"] .surface-card {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.10),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-        0 16px 38px -16px rgba(0, 0, 0, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.03), 0 16px 38px -16px rgba(0,0,0,0.58);
     }
 
     * {
@@ -1322,7 +1275,13 @@
             <button id="btn-timer-mute" type="button" class="btn-ghost text-xs font-medium px-3 py-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1" aria-pressed="false">
               <span id="timer-sound-label">Sound: On</span>
             </button>
+            <button id="btn-timer-wakelock" type="button" class="hidden btn-ghost text-xs font-medium px-3 py-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1" aria-pressed="false" title="Prevent screen from turning off while reading">
+              <span id="timer-wakelock-label">Screen lock: Normal</span>
+            </button>
           </div>
+          <p class="text-xs text-[var(--muted-foreground)] text-center">
+            Runs accurately in the background &amp; while your screen is locked (saved automatically on reload).
+          </p>
         </div>
 
         <!-- Today's Focus Log -->
@@ -2085,14 +2044,21 @@
         }
       };
 
+      const TIMER_STORAGE_KEY = "neet_ug_active_timer_v1";
+      const BASE_DOC_TITLE = document.title;
+
       const timer = {
         mode: "pomodoro",
         phase: "focus", // focus | break
         totalSec: 25 * 60,
         remainingSec: 25 * 60,
-        elapsedInRunSec: 0,
+        elapsedBeforeStartSec: 0,
+        startedAtMs: null,
+        endAtMs: null,
         running: false,
         muted: false,
+        wakeLockEnabled: false,
+        wakeLockSentinel: null,
         intervalId: null
       };
 
@@ -3471,11 +3437,87 @@
         return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
       }
 
-      function setTimerMode(mode) {
-        pauseTimer();
+      function saveTimerSnapshot() {
+        try {
+          const payload = {
+            mode: timer.mode,
+            phase: timer.phase,
+            totalSec: timer.totalSec,
+            remainingSec: timer.remainingSec,
+            elapsedBeforeStartSec: timer.elapsedBeforeStartSec,
+            startedAtMs: timer.startedAtMs,
+            endAtMs: timer.endAtMs,
+            running: timer.running,
+            subject: document.getElementById("timer-subject").value,
+            label: document.getElementById("timer-label").value,
+            customMin: Number(document.getElementById("timer-custom-min").value) || 45
+          };
+          window.localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function clearTimerSnapshot() {
+        try { window.localStorage.removeItem(TIMER_STORAGE_KEY); } catch (e) {}
+      }
+
+      function getElapsedFocusSec(nowMs = Date.now()) {
+        if (timer.phase !== "focus") return 0;
+        let runSec = 0;
+        if (timer.running && timer.startedAtMs) {
+          const capEnd = timer.endAtMs ? Math.min(nowMs, timer.endAtMs) : nowMs;
+          runSec = Math.max(0, (capEnd - timer.startedAtMs) / 1000);
+        }
+        return Math.min(timer.totalSec, timer.elapsedBeforeStartSec + runSec);
+      }
+
+      async function requestWakeLockIfNeeded() {
+        if (!timer.wakeLockEnabled || !timer.running || !("wakeLock" in navigator)) return;
+        try {
+          if (document.visibilityState !== "visible") return;
+          if (timer.wakeLockSentinel) return;
+          timer.wakeLockSentinel = await navigator.wakeLock.request("screen");
+          timer.wakeLockSentinel.addEventListener("release", () => { timer.wakeLockSentinel = null; });
+        } catch (e) {}
+      }
+
+      function releaseWakeLock() {
+        try {
+          if (timer.wakeLockSentinel) {
+            timer.wakeLockSentinel.release().catch(() => {});
+            timer.wakeLockSentinel = null;
+          }
+        } catch (e) {}
+      }
+
+      function clearTimerInterval() {
+        if (timer.intervalId) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+      }
+
+      function syncTimerUIButtons() {
+        const btn = document.getElementById("btn-timer-start");
+        if (btn) btn.textContent = timer.running ? "Pause" : "Start";
+        document.querySelectorAll("[data-timer-mode]").forEach(b => {
+          b.setAttribute("data-active", b.dataset.timerMode === timer.mode ? "true" : "false");
+        });
+        const customRow = document.getElementById("timer-custom-row");
+        if (customRow) {
+          customRow.classList.toggle("hidden", timer.mode !== "custom");
+          customRow.classList.toggle("flex", timer.mode === "custom");
+        }
+      }
+
+      function setTimerMode(mode, shouldSave = true) {
+        clearTimerInterval();
+        releaseWakeLock();
+        timer.running = false;
+        timer.startedAtMs = null;
+        timer.endAtMs = null;
         timer.mode = mode;
         timer.phase = "focus";
-        const preset = TIMER_PRESETS[mode];
+        const preset = TIMER_PRESETS[mode] || TIMER_PRESETS.pomodoro;
         if (mode === "custom") {
           const customMin = Math.max(1, Math.min(360, Number(document.getElementById("timer-custom-min").value) || 45));
           timer.totalSec = customMin * 60;
@@ -3483,16 +3525,24 @@
           timer.totalSec = preset.focus;
         }
         timer.remainingSec = timer.totalSec;
-        timer.elapsedInRunSec = 0;
+        timer.elapsedBeforeStartSec = 0;
 
-        document.querySelectorAll("[data-timer-mode]").forEach(b => {
-          b.setAttribute("data-active", b.dataset.timerMode === mode ? "true" : "false");
-        });
-        const customRow = document.getElementById("timer-custom-row");
-        customRow.classList.toggle("hidden", mode !== "custom");
-        customRow.classList.toggle("flex", mode === "custom");
-
+        syncTimerUIButtons();
+        if (shouldSave) saveTimerSnapshot();
         renderTimerDisplay();
+      }
+
+      function syncTimerFromClock() {
+        if (!timer.running || !timer.endAtMs) return;
+        const now = Date.now();
+        const rem = (timer.endAtMs - now) / 1000;
+        if (rem <= 0) {
+          const overrunMin = Math.floor(Math.abs(rem) / 60);
+          completeTimerPhase(overrunMin);
+        } else {
+          timer.remainingSec = Math.ceil(rem);
+          renderTimerDisplay();
+        }
       }
 
       function startTimer() {
@@ -3500,36 +3550,47 @@
           pauseTimer();
           return;
         }
+        const now = Date.now();
+        if (timer.remainingSec <= 0) timer.remainingSec = timer.totalSec;
         timer.running = true;
-        document.getElementById("btn-timer-start").textContent = "Pause";
-        timer.intervalId = setInterval(() => {
-          timer.remainingSec -= 1;
-          if (timer.phase === "focus") timer.elapsedInRunSec += 1;
-          if (timer.remainingSec <= 0) {
-            completeTimerPhase();
-          } else {
-            renderTimerDisplay();
-          }
-        }, 1000);
+        timer.startedAtMs = now;
+        timer.endAtMs = now + timer.remainingSec * 1000;
+        clearTimerInterval();
+        timer.intervalId = setInterval(syncTimerFromClock, 500);
+        syncTimerUIButtons();
+        saveTimerSnapshot();
+        requestWakeLockIfNeeded();
         renderTimerDisplay();
       }
 
-      function pauseTimer() {
-        timer.running = false;
-        if (timer.intervalId) {
-          clearInterval(timer.intervalId);
-          timer.intervalId = null;
+      function pauseTimer(skipSave = false) {
+        if (timer.running && timer.endAtMs) {
+          const now = Date.now();
+          if (timer.phase === "focus" && timer.startedAtMs) {
+            const capEnd = Math.min(now, timer.endAtMs);
+            timer.elapsedBeforeStartSec = Math.min(
+              timer.totalSec,
+              timer.elapsedBeforeStartSec + Math.max(0, (capEnd - timer.startedAtMs) / 1000)
+            );
+          }
+          timer.remainingSec = Math.max(0, Math.ceil((timer.endAtMs - now) / 1000));
         }
-        const btn = document.getElementById("btn-timer-start");
-        if (btn) btn.textContent = "Start";
-        renderTimerLiveBadge();
+        timer.running = false;
+        timer.startedAtMs = null;
+        timer.endAtMs = null;
+        clearTimerInterval();
+        releaseWakeLock();
+        syncTimerUIButtons();
+        if (!skipSave) saveTimerSnapshot();
+        renderTimerDisplay();
       }
 
       function logElapsedFocusSession(forceMin = null) {
-        const mins = forceMin !== null ? forceMin : Math.max(1, Math.round(timer.elapsedInRunSec / 60));
+        const elapsedSec = getElapsedFocusSec();
+        const mins = forceMin !== null ? forceMin : Math.floor(elapsedSec / 60);
         if (mins < 1 && forceMin === null) return false;
         const subject = document.getElementById("timer-subject").value;
-        const label = document.getElementById("timer-label").value.trim() || `${TIMER_PRESETS[timer.mode].label} session`;
+        const label = document.getElementById("timer-label").value.trim() || `${(TIMER_PRESETS[timer.mode] || TIMER_PRESETS.pomodoro).label} session`;
         state.sessions.unshift({
           id: uid("s"),
           date: toLocalISO(),
@@ -3537,36 +3598,90 @@
           label,
           minutes: mins
         });
-        timer.elapsedInRunSec = 0;
+        timer.elapsedBeforeStartSec = 0;
+        if (timer.running) timer.startedAtMs = Date.now();
         saveState();
+        saveTimerSnapshot();
         renderHeader();
         if (ui.activeTab === "timer") renderTimerPanel();
         showToast(`Logged ${mins} min for ${subject}!`);
         return true;
       }
 
-      function completeTimerPhase() {
-        playChime();
-        const preset = TIMER_PRESETS[timer.mode];
-        if (timer.phase === "focus") {
-          logElapsedFocusSession(Math.round(timer.totalSec / 60));
+      function completeTimerPhase(overrunMin = 0) {
+        // Prevent double-completion on fast visibility/interval races
+        const completedPhase = timer.phase;
+        const completedTotalMin = Math.round(timer.totalSec / 60);
+        const completedSubject = document.getElementById("timer-subject").value;
+        const preset = TIMER_PRESETS[timer.mode] || TIMER_PRESETS.pomodoro;
+
+        timer.running = false;
+        timer.startedAtMs = null;
+        timer.endAtMs = null;
+        timer.elapsedBeforeStartSec = 0;
+        clearTimerInterval();
+        releaseWakeLock();
+
+        if (completedPhase === "focus") {
+          logElapsedFocusSession(completedTotalMin);
           if (preset.break > 0) {
             timer.phase = "break";
             timer.totalSec = preset.break;
             timer.remainingSec = preset.break;
-            pauseTimer();
-            showToast("Focus done! Take a short break.");
+            const note = overrunMin >= 1
+              ? `Focus finished ${overrunMin} min ago — logged ${completedTotalMin} min (${completedSubject}).`
+              : `Focus done! Logged ${completedTotalMin} min — take a short break.`;
+            showToast(note);
           } else {
             timer.remainingSec = timer.totalSec;
-            pauseTimer();
-            showToast("180-minute NEET simulation finished!");
+            const note = overrunMin >= 1
+              ? `Mock finished ${overrunMin} min ago — logged ${completedTotalMin} min.`
+              : `${completedTotalMin}-minute NEET simulation finished!`;
+            showToast(note);
           }
         } else {
           timer.phase = "focus";
           timer.totalSec = preset.focus;
           timer.remainingSec = preset.focus;
-          pauseTimer();
           showToast("Break over — ready for the next block.");
+        }
+
+        syncTimerUIButtons();
+        saveTimerSnapshot();
+        playChime();
+        renderTimerDisplay();
+      }
+
+      function restoreTimerState() {
+        let saved = null;
+        try {
+          const raw = window.localStorage.getItem(TIMER_STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+        if (!saved || !TIMER_PRESETS[saved.mode]) {
+          setTimerMode("pomodoro", false);
+          return;
+        }
+        timer.mode = saved.mode;
+        timer.phase = saved.phase === "break" ? "break" : "focus";
+        timer.totalSec = Math.max(60, Number(saved.totalSec) || 1500);
+        timer.remainingSec = Math.max(0, Math.min(timer.totalSec, Number(saved.remainingSec) || timer.totalSec));
+        timer.elapsedBeforeStartSec = Math.max(0, Math.min(timer.totalSec, Number(saved.elapsedBeforeStartSec) || 0));
+        timer.startedAtMs = saved.startedAtMs ? Number(saved.startedAtMs) : null;
+        timer.endAtMs = saved.endAtMs ? Number(saved.endAtMs) : null;
+        timer.running = Boolean(saved.running && timer.endAtMs);
+
+        if (saved.subject) document.getElementById("timer-subject").value = saved.subject;
+        if (typeof saved.label === "string") document.getElementById("timer-label").value = saved.label;
+        if (saved.customMin) document.getElementById("timer-custom-min").value = String(saved.customMin);
+
+        syncTimerUIButtons();
+        if (timer.running) {
+          syncTimerFromClock();
+          if (timer.running) {
+            clearTimerInterval();
+            timer.intervalId = setInterval(syncTimerFromClock, 500);
+          }
         }
         renderTimerDisplay();
       }
@@ -3574,15 +3689,18 @@
       function renderTimerLiveBadge() {
         const badge = document.getElementById("tab-timer-live");
         if (timer.running) {
-          badge.textContent = formatClock(timer.remainingSec);
+          const clock = formatClock(timer.remainingSec);
+          badge.textContent = clock;
           badge.classList.remove("hidden");
+          document.title = `${clock} · ${timer.phase === "break" ? "Break" : "Focus"} — NEET Planner`;
         } else {
           badge.classList.add("hidden");
+          document.title = BASE_DOC_TITLE;
         }
       }
 
       function renderTimerDisplay() {
-        const preset = TIMER_PRESETS[timer.mode];
+        const preset = TIMER_PRESETS[timer.mode] || TIMER_PRESETS.pomodoro;
         document.getElementById("timer-display").textContent = formatClock(timer.remainingSec);
         document.getElementById("timer-phase-label").textContent = timer.phase === "break" ? "Break Time" : preset.label;
         const pacer = document.getElementById("timer-pacer-label");
@@ -3590,6 +3708,8 @@
           const totalQ = timer.mode === "mock" ? 180 : 60;
           const elapsedMin = Math.floor((timer.totalSec - timer.remainingSec) / 60);
           pacer.textContent = `Pace: Q${Math.min(totalQ, elapsedMin + 1)} / ${totalQ}`;
+        } else if (timer.phase === "focus" && getElapsedFocusSec() >= 60 && !timer.running) {
+          pacer.textContent = `Paused · ${Math.floor(getElapsedFocusSec() / 60)}m elapsed`;
         } else {
           pacer.textContent = timer.phase === "break" ? "Rest eyes & hydrate" : `${Math.round(timer.totalSec / 60)} min block`;
         }
@@ -3953,20 +4073,48 @@
         document.getElementById("btn-apply-custom-timer").addEventListener("click", () => setTimerMode("custom"));
         document.getElementById("btn-timer-start").addEventListener("click", startTimer);
         document.getElementById("btn-timer-reset").addEventListener("click", () => {
-          pauseTimer();
+          pauseTimer(true);
           timer.phase = "focus";
           timer.remainingSec = timer.totalSec;
-          timer.elapsedInRunSec = 0;
+          timer.elapsedBeforeStartSec = 0;
+          clearTimerSnapshot();
           renderTimerDisplay();
         });
         document.getElementById("btn-timer-log-now").addEventListener("click", () => {
           if (!logElapsedFocusSession()) showToast("Run the timer for at least 1 minute first (or use + Log Offline).");
           else {
-            pauseTimer();
+            pauseTimer(true);
+            timer.phase = "focus";
             timer.remainingSec = timer.totalSec;
+            timer.elapsedBeforeStartSec = 0;
+            clearTimerSnapshot();
             renderTimerDisplay();
           }
         });
+        document.getElementById("timer-subject").addEventListener("change", saveTimerSnapshot);
+        document.getElementById("timer-label").addEventListener("input", saveTimerSnapshot);
+
+        if ("wakeLock" in navigator) {
+          const wlBtn = document.getElementById("btn-timer-wakelock");
+          wlBtn.classList.remove("hidden");
+          wlBtn.addEventListener("click", async () => {
+            timer.wakeLockEnabled = !timer.wakeLockEnabled;
+            document.getElementById("timer-wakelock-label").textContent = timer.wakeLockEnabled ? "Keep screen on: On" : "Screen lock: Normal";
+            wlBtn.setAttribute("aria-pressed", String(timer.wakeLockEnabled));
+            if (timer.wakeLockEnabled) await requestWakeLockIfNeeded();
+            else releaseWakeLock();
+          });
+        }
+
+        // Catch up immediately whenever screen unlocks, tab regains focus, or bfcache restores
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            syncTimerFromClock();
+            requestWakeLockIfNeeded();
+          }
+        });
+        window.addEventListener("focus", syncTimerFromClock);
+        window.addEventListener("pageshow", syncTimerFromClock);
         document.getElementById("btn-timer-mute").addEventListener("click", () => {
           timer.muted = !timer.muted;
           document.getElementById("timer-sound-label").textContent = timer.muted ? "Sound: Off" : "Sound: On";
@@ -4170,6 +4318,8 @@
         document.getElementById("btn-reset-blank").addEventListener("click", () => {
           state = createBlankState();
           saveState();
+          clearTimerSnapshot();
+          setTimerMode("pomodoro", false);
           closeModal("modal-settings");
           renderActiveTab();
           showToast("Plan reset to blank (0%).");
@@ -4354,7 +4504,6 @@
         });
       }
 
-      // Standalone Chrome theme toggle
       function initTheme() {
         const key = "neet_planner_theme_v1";
         const btn = document.getElementById("btn-theme-toggle");
@@ -4364,30 +4513,24 @@
           if (explicit) return explicit === "dark";
           return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         };
-        const syncLabel = () => {
-          if (label) label.textContent = isDarkActive() ? "Light" : "Dark";
-        };
+        const syncLabel = () => { if (label) label.textContent = isDarkActive() ? "Light" : "Dark"; };
         try {
           const saved = window.localStorage.getItem(key);
-          if (saved === "light" || saved === "dark") {
-            document.documentElement.setAttribute("data-theme", saved);
-          }
+          if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
         } catch (e) {}
         syncLabel();
-        if (btn) {
-          btn.addEventListener("click", () => {
-            const next = isDarkActive() ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", next);
-            try { window.localStorage.setItem(key, next); } catch (e) {}
-            syncLabel();
-          });
-        }
+        if (btn) btn.addEventListener("click", () => {
+          const next = isDarkActive() ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { window.localStorage.setItem(key, next); } catch (e) {}
+          syncLabel();
+        });
       }
 
       // Initialize
       initTheme();
       bindEvents();
-      setTimerMode("pomodoro");
+      restoreTimerState();
       renderActiveTab();
     })();
   </script>
