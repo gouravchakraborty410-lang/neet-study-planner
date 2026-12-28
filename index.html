@@ -45,10 +45,11 @@
         --success: #34c283; --warning: #f0a846; --error: #f06e7a;
         --chart-1: #669df6; --chart-2: #f5a642; --chart-3: #4ade80; --chart-4: #f07ea3; --chart-5: #a78bfa; --chart-6: #94a3b8;
       }
-      :root:not([data-theme="light"]) .aurora-orb { opacity: 0.22; }
-      :root:not([data-theme="light"]) .aurora-orb-rose { opacity: 0.16; }
+      :root:not([data-theme="light"]) .aurora-orb { opacity: 0.32; }
+      :root:not([data-theme="light"]) .aurora-orb-rose { opacity: 0.24; }
+      :root:not([data-theme="light"]) .aurora-orb-cyan { opacity: 0.22; }
       :root:not([data-theme="light"]) .surface-card {
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.03), 0 16px 38px -16px rgba(0,0,0,0.58);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(255,255,255,0.03), 0 16px 38px -16px rgba(0,0,0,0.58);
       }
     }
     :root[data-theme="dark"] {
@@ -60,10 +61,11 @@
       --success: #34c283; --warning: #f0a846; --error: #f06e7a;
       --chart-1: #669df6; --chart-2: #f5a642; --chart-3: #4ade80; --chart-4: #f07ea3; --chart-5: #a78bfa; --chart-6: #94a3b8;
     }
-    :root[data-theme="dark"] .aurora-orb { opacity: 0.22; }
-    :root[data-theme="dark"] .aurora-orb-rose { opacity: 0.16; }
+    :root[data-theme="dark"] .aurora-orb { opacity: 0.32; }
+    :root[data-theme="dark"] .aurora-orb-rose { opacity: 0.24; }
+    :root[data-theme="dark"] .aurora-orb-cyan { opacity: 0.22; }
     :root[data-theme="dark"] .surface-card {
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.03), 0 16px 38px -16px rgba(0,0,0,0.58);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(255,255,255,0.03), 0 16px 38px -16px rgba(0,0,0,0.58);
     }
 
     * {
@@ -95,26 +97,26 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 80% 55% at 15% -5%, rgba(66, 133, 244, 0.14), transparent 62%),
-        radial-gradient(ellipse 70% 50% at 88% 4%, rgba(155, 114, 203, 0.13), transparent 60%),
-        radial-gradient(ellipse 65% 55% at 82% 96%, rgba(217, 101, 112, 0.11), transparent 62%),
-        radial-gradient(ellipse 60% 50% at 10% 88%, rgba(79, 179, 246, 0.10), transparent 60%);
+        radial-gradient(ellipse 80% 55% at 15% -5%, rgba(66, 133, 244, 0.22), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 88% 4%, rgba(155, 114, 203, 0.20), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 82% 96%, rgba(217, 101, 112, 0.18), transparent 62%),
+        radial-gradient(ellipse 60% 50% at 10% 88%, rgba(79, 179, 246, 0.17), transparent 60%);
     }
 
     .aurora-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(84px);
-      opacity: 0.24;
+      filter: blur(88px);
+      opacity: 0.36;
       will-change: transform;
       animation: auroraDrift 24s ease-in-out infinite alternate;
     }
 
     .aurora-orb-blue {
-      width: 44vw;
-      height: 44vw;
-      max-width: 560px;
-      max-height: 560px;
+      width: 46vw;
+      height: 46vw;
+      max-width: 580px;
+      max-height: 580px;
       top: -14%;
       left: -8%;
       background: radial-gradient(circle, #4285f4 0%, #6ba3f8 50%, transparent 74%);
@@ -122,10 +124,10 @@
     }
 
     .aurora-orb-violet {
-      width: 40vw;
-      height: 40vw;
-      max-width: 500px;
-      max-height: 500px;
+      width: 42vw;
+      height: 42vw;
+      max-width: 520px;
+      max-height: 520px;
       top: -10%;
       right: -8%;
       background: radial-gradient(circle, #9b72cb 0%, #7d8ae8 52%, transparent 74%);
@@ -134,27 +136,27 @@
     }
 
     .aurora-orb-rose {
-      width: 38vw;
-      height: 38vw;
-      max-width: 480px;
-      max-height: 480px;
+      width: 40vw;
+      height: 40vw;
+      max-width: 500px;
+      max-height: 500px;
       bottom: -14%;
       right: 4%;
       background: radial-gradient(circle, #d96570 0%, #b56fa8 48%, transparent 74%);
-      opacity: 0.18;
+      opacity: 0.28;
       animation-duration: 28s;
       animation-delay: -11s;
     }
 
     .aurora-orb-cyan {
-      width: 34vw;
-      height: 34vw;
-      max-width: 430px;
-      max-height: 430px;
+      width: 36vw;
+      height: 36vw;
+      max-width: 450px;
+      max-height: 450px;
       bottom: 4%;
       left: -6%;
       background: radial-gradient(circle, #4fa8f6 0%, #64c2d9 52%, transparent 74%);
-      opacity: 0.17;
+      opacity: 0.26;
       animation-duration: 32s;
       animation-delay: -4s;
     }
@@ -179,34 +181,36 @@
     .subj-botany { --subj: var(--chart-3); }
     .subj-zoology { --subj: var(--chart-4); }
     .subj-fullmock { --subj: var(--chart-5); }
+    .subj-coaching { --subj: var(--chart-6); }
 
-    /* Liquid Glass header bar */
+    /* Ultra-translucent Liquid Glass header bar */
     .header-glass {
       background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--card) 72%, transparent) 0%,
-        color-mix(in srgb, var(--background) 62%, transparent) 100%
+        color-mix(in srgb, var(--card) 42%, transparent) 0%,
+        color-mix(in srgb, var(--background) 24%, transparent) 100%
       );
       border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
       box-shadow:
-        inset 0 -1px 0 color-mix(in srgb, var(--card) 45%, transparent),
-        0 8px 28px -18px rgba(15, 23, 42, 0.25);
+        inset 0 -1px 0 color-mix(in srgb, var(--card) 38%, transparent),
+        0 10px 30px -18px rgba(15, 23, 42, 0.22);
     }
 
     .glass-pill {
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 74%, transparent) 0%,
-        color-mix(in srgb, var(--card) 46%, transparent) 100%
+        color-mix(in srgb, var(--card) 44%, transparent) 0%,
+        color-mix(in srgb, var(--card) 22%, transparent) 100%
       );
-      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid color-mix(in srgb, var(--foreground) 13%, transparent);
+      border-top-color: color-mix(in srgb, var(--card) 75%, color-mix(in srgb, var(--foreground) 18%, transparent));
+      backdrop-filter: blur(20px) saturate(190%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
       box-shadow:
-        inset 0 1px 0 color-mix(in srgb, var(--card) 78%, transparent),
-        0 4px 16px -8px rgba(15, 23, 42, 0.16);
+        inset 0 1px 0 color-mix(in srgb, var(--card) 68%, transparent),
+        0 6px 18px -10px rgba(15, 23, 42, 0.16);
     }
 
     .gemini-bar {
@@ -262,48 +266,54 @@
       border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
     }
 
-    /* Core Liquid Glass card surface */
+    /* Core Ultra-Translucent Liquid Glass card surface */
     .surface-card {
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 74%, transparent) 0%,
-        color-mix(in srgb, var(--card) 52%, transparent) 100%
+        color-mix(in srgb, var(--card) 42%, transparent) 0%,
+        color-mix(in srgb, var(--card) 22%, transparent) 100%
       );
-      border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
-      border-top-color: color-mix(in srgb, var(--card) 85%, color-mix(in srgb, var(--foreground) 18%, transparent));
+      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+      border-top-color: color-mix(in srgb, var(--card) 82%, color-mix(in srgb, var(--foreground) 18%, transparent));
       border-radius: 18px;
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
       box-shadow:
-        inset 0 1px 0 color-mix(in srgb, var(--card) 82%, transparent),
-        inset 0 -1px 0 color-mix(in srgb, var(--foreground) 4%, transparent),
-        0 10px 30px -14px rgba(15, 23, 42, 0.14),
-        0 1px 3px rgba(15, 23, 42, 0.05);
+        inset 0 1px 0 color-mix(in srgb, var(--card) 74%, transparent),
+        inset 0 -1px 0 color-mix(in srgb, var(--foreground) 5%, transparent),
+        0 12px 34px -16px rgba(15, 23, 42, 0.16),
+        0 1px 3px rgba(15, 23, 42, 0.04);
       transition: border-color 200ms ease, box-shadow 220ms ease, transform 200ms ease;
     }
 
     .surface-card:hover {
-      border-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
     }
 
     .surface-subtle {
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 54%, transparent) 0%,
-        color-mix(in srgb, var(--content) 42%, transparent) 100%
+        color-mix(in srgb, var(--card) 30%, transparent) 0%,
+        color-mix(in srgb, var(--content) 18%, transparent) 100%
       );
-      border: 1px solid color-mix(in srgb, var(--foreground) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
       border-radius: 12px;
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 50%, transparent);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 48%, transparent);
     }
 
     /* Translucent inner list item cards */
     .glass-item {
-      background-color: color-mix(in srgb, var(--card) 46%, transparent);
-      border: 1px solid color-mix(in srgb, var(--foreground) 9%, transparent);
-      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 55%, transparent);
+      background-color: color-mix(in srgb, var(--card) 26%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 48%, transparent);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+    }
+
+    .glass-item:hover {
+      background-color: color-mix(in srgb, var(--card) 38%, transparent);
     }
 
     /* Capsule Liquid Glass tabs */
@@ -321,15 +331,15 @@
       font-weight: 600;
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 82%, transparent) 0%,
-        color-mix(in srgb, var(--card) 58%, transparent) 100%
+        color-mix(in srgb, var(--card) 56%, transparent) 0%,
+        color-mix(in srgb, var(--card) 30%, transparent) 100%
       );
-      border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
-      backdrop-filter: blur(16px) saturate(175%);
-      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      border-color: color-mix(in srgb, var(--foreground) 14%, transparent);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
       box-shadow:
-        inset 0 1px 0 color-mix(in srgb, var(--card) 88%, transparent),
-        0 4px 12px -6px rgba(66, 133, 244, 0.28);
+        inset 0 1px 0 color-mix(in srgb, var(--card) 80%, transparent),
+        0 4px 14px -6px rgba(66, 133, 244, 0.32);
     }
 
     .nav-tab[aria-selected="true"]::after {
@@ -377,23 +387,23 @@
     .btn-secondary {
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 70%, transparent) 0%,
-        color-mix(in srgb, var(--secondary) 52%, transparent) 100%
+        color-mix(in srgb, var(--card) 44%, transparent) 0%,
+        color-mix(in srgb, var(--secondary) 24%, transparent) 100%
       );
       color: var(--secondary-foreground);
-      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 72%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 13%, transparent);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 64%, transparent);
       transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
     }
 
     .btn-secondary:hover {
-      border-color: color-mix(in srgb, var(--foreground) 20%, transparent);
+      border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 86%, transparent) 0%,
-        color-mix(in srgb, var(--secondary) 64%, transparent) 100%
+        color-mix(in srgb, var(--card) 64%, transparent) 0%,
+        color-mix(in srgb, var(--secondary) 38%, transparent) 100%
       );
     }
 
@@ -408,24 +418,24 @@
 
     .btn-ghost:hover {
       color: var(--foreground);
-      background-color: color-mix(in srgb, var(--card) 48%, transparent);
+      background-color: color-mix(in srgb, var(--card) 34%, transparent);
     }
 
     .form-input {
-      background-color: color-mix(in srgb, var(--card) 58%, transparent);
+      background-color: color-mix(in srgb, var(--card) 32%, transparent);
       color: var(--foreground);
-      border: 1px solid color-mix(in srgb, var(--foreground) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
       border-radius: 10px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px) saturate(170%);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
       transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
     }
 
     .form-input:focus {
       outline: none;
-      background-color: color-mix(in srgb, var(--card) 82%, transparent);
+      background-color: color-mix(in srgb, var(--card) 56%, transparent);
       border-color: #4285f4;
-      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.18);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.20);
     }
 
     .form-input::placeholder {
@@ -435,16 +445,16 @@
     .filter-chip {
       border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
       color: var(--muted-foreground);
-      background-color: color-mix(in srgb, var(--card) 40%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background-color: color-mix(in srgb, var(--card) 24%, transparent);
+      backdrop-filter: blur(12px) saturate(170%);
+      -webkit-backdrop-filter: blur(12px) saturate(170%);
       transition: all 150ms ease;
       white-space: nowrap;
     }
 
     .filter-chip:hover {
       color: var(--foreground);
-      background-color: color-mix(in srgb, var(--card) 68%, transparent);
+      background-color: color-mix(in srgb, var(--card) 46%, transparent);
     }
 
     .filter-chip[data-active="true"] {
@@ -521,16 +531,17 @@
     .modal-panel {
       background: linear-gradient(
         150deg,
-        color-mix(in srgb, var(--card) 86%, transparent) 0%,
-        color-mix(in srgb, var(--card) 70%, transparent) 100%
+        color-mix(in srgb, var(--card) 66%, transparent) 0%,
+        color-mix(in srgb, var(--card) 46%, transparent) 100%
       );
-      border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+      border-top-color: color-mix(in srgb, var(--card) 86%, color-mix(in srgb, var(--foreground) 18%, transparent));
       border-radius: 20px;
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
       box-shadow:
-        inset 0 1px 0 color-mix(in srgb, var(--card) 90%, transparent),
-        0 28px 70px rgba(10, 14, 24, 0.32);
+        inset 0 1px 0 color-mix(in srgb, var(--card) 82%, transparent),
+        0 28px 70px rgba(10, 14, 24, 0.30);
       animation: fadeSlideIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -543,36 +554,37 @@
       pointer-events: auto;
       background: linear-gradient(
         145deg,
-        color-mix(in srgb, var(--card) 88%, transparent) 0%,
-        color-mix(in srgb, var(--card) 72%, transparent) 100%
+        color-mix(in srgb, var(--card) 64%, transparent) 0%,
+        color-mix(in srgb, var(--card) 44%, transparent) 100%
       );
       color: var(--foreground);
-      border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
       box-shadow:
-        inset 0 1px 0 color-mix(in srgb, var(--card) 86%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--card) 80%, transparent),
         0 14px 36px rgba(15, 23, 42, 0.22);
       animation: fadeSlideIn 180ms ease;
     }
 
     /* Schedule UI polish */
     .day-pill {
-      background-color: color-mix(in srgb, var(--card) 48%, transparent);
-      border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      background-color: color-mix(in srgb, var(--card) 26%, transparent);
+      border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 48%, transparent);
       transition: all 150ms ease;
     }
 
     .day-pill:hover {
-      background-color: color-mix(in srgb, var(--card) 72%, transparent);
+      background-color: color-mix(in srgb, var(--card) 46%, transparent);
       border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
     }
 
     .day-pill[data-selected="true"] {
-      background: linear-gradient(145deg, rgba(66, 133, 244, 0.22) 0%, rgba(155, 114, 203, 0.18) 100%);
-      border-color: rgba(66, 133, 244, 0.48);
+      background: linear-gradient(145deg, rgba(66, 133, 244, 0.24) 0%, rgba(155, 114, 203, 0.20) 100%);
+      border-color: rgba(66, 133, 244, 0.52);
       box-shadow:
         inset 0 1px 0 color-mix(in srgb, var(--card) 75%, transparent),
         0 6px 16px -8px rgba(66, 133, 244, 0.42);
@@ -1054,6 +1066,7 @@
             <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Chemistry" data-active="false">Chemistry</button>
             <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Botany" data-active="false">Botany</button>
             <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Zoology" data-active="false">Zoology</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-plan-filter="Coaching" data-active="false">Coaching</button>
           </div>
         </div>
 
@@ -1072,6 +1085,7 @@
               <option value="Chemistry">Chemistry</option>
               <option value="Botany">Botany</option>
               <option value="Zoology">Zoology</option>
+              <option value="Coaching">Coaching</option>
             </select>
             <select id="qa-duration" class="form-input text-xs py-1.5 px-2 tabular-nums" aria-label="Duration">
               <option value="0.5">0.5h</option>
@@ -1422,6 +1436,7 @@
             <option value="Chemistry">Chemistry</option>
             <option value="Botany">Botany</option>
             <option value="Zoology">Zoology</option>
+            <option value="Coaching">Coaching</option>
           </select>
         </label>
         <label class="space-y-1">
@@ -1432,6 +1447,7 @@
             <option value="PYQs">PYQs</option>
             <option value="Revision">Revision</option>
             <option value="Lecture">Lecture / Notes</option>
+            <option value="Coaching">Coaching</option>
             <option value="Mock Test">Mock Test</option>
             <option value="Error Analysis">Error Analysis</option>
           </select>
@@ -1502,10 +1518,10 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs items-center">
         <label class="space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-[var(--muted-foreground)] font-medium">Daily Study Budget</span>
-            <span id="ap-hours-readout" class="font-semibold tabular-nums">8.0 hrs / day</span>
+            <span class="text-[var(--muted-foreground)] font-medium">Self-Study Budget (excl. coaching)</span>
+            <span id="ap-hours-readout" class="font-semibold tabular-nums">5.5 hrs / day</span>
           </div>
-          <input id="ap-hours" type="range" min="3" max="14" step="0.5" value="8" class="range-slider w-full" />
+          <input id="ap-hours" type="range" min="2" max="12" step="0.5" value="5.5" class="range-slider w-full" />
         </label>
         <label class="space-y-1">
           <span class="text-[var(--muted-foreground)] font-medium">Existing Blocks</span>
@@ -1669,7 +1685,7 @@
 
   <!-- Settings & Backup Modal -->
   <div id="modal-settings" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
-    <div class="modal-panel w-full max-w-md p-5 space-y-4">
+    <div class="modal-panel w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="modal-settings-title" class="text-base font-semibold tracking-tight">Settings &amp; Backup</h3>
         <button type="button" data-close-modal="modal-settings" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
@@ -1691,11 +1707,45 @@
           </label>
         </div>
         <label class="block space-y-1">
-          <span class="text-[var(--muted-foreground)]">Daily Study Target (hours)</span>
+          <span class="text-[var(--muted-foreground)]">Daily Self-Study Target (hours, excl. coaching)</span>
           <input id="set-daily-hours" type="number" min="1" max="16" step="0.5" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
         </label>
+
+        <div class="surface-subtle p-3 space-y-2.5">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="font-medium text-[var(--foreground)]">Morning Coaching Classes</span>
+            <input id="set-coaching-enabled" type="checkbox" class="neet-check" checked />
+          </label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Starts</span>
+              <input id="set-coaching-start" type="time" value="07:30" class="form-input w-full px-2 py-1.5 text-xs tabular-nums" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Ends</span>
+              <input id="set-coaching-end" type="time" value="13:30" class="form-input w-full px-2 py-1.5 text-xs tabular-nums" />
+            </label>
+          </div>
+          <label class="block space-y-1">
+            <span class="text-[var(--muted-foreground)]">Label</span>
+            <input id="set-coaching-label" type="text" value="Coaching Classes" placeholder="e.g., Allen / Aakash Coaching" class="form-input w-full px-2.5 py-1.5 text-xs" />
+          </label>
+          <div class="space-y-1">
+            <span class="text-[var(--muted-foreground)]">Days</span>
+            <div id="set-coaching-days" class="flex flex-wrap gap-1.5">
+              <button type="button" data-coaching-day="1" data-active="true" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Mon</button>
+              <button type="button" data-coaching-day="2" data-active="true" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Tue</button>
+              <button type="button" data-coaching-day="3" data-active="true" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Wed</button>
+              <button type="button" data-coaching-day="4" data-active="true" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Thu</button>
+              <button type="button" data-coaching-day="5" data-active="true" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Fri</button>
+              <button type="button" data-coaching-day="6" data-active="true" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Sat</button>
+              <button type="button" data-coaching-day="0" data-active="false" class="filter-chip text-xs px-2 py-0.5 rounded-full cursor-pointer">Sun</button>
+            </div>
+          </div>
+        </div>
+
         <div class="flex justify-end">
-          <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Settings</button>
+          <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save &amp; Sync Schedule</button>
         </div>
       </form>
 
@@ -1901,7 +1951,100 @@
         if (s === "botany") return "subj-botany";
         if (s === "zoology") return "subj-zoology";
         if (s === "full mock") return "subj-fullmock";
+        if (s === "coaching") return "subj-coaching";
         return "subj-physics";
+      }
+
+      function defaultCoaching() {
+        return {
+          enabled: true,
+          start: "07:30",
+          end: "13:30",
+          label: "Coaching Classes",
+          days: [1, 2, 3, 4, 5, 6] // Mon–Sat (0 = Sun)
+        };
+      }
+
+      function getCoachingConfig(st = state) {
+        const cfg = (st && st.settings && st.settings.coaching) || defaultCoaching();
+        return {
+          enabled: Boolean(cfg.enabled),
+          start: cfg.start || "07:30",
+          end: cfg.end || "13:30",
+          label: (cfg.label || "Coaching Classes").trim(),
+          days: Array.isArray(cfg.days) ? cfg.days.map(Number) : [1, 2, 3, 4, 5, 6]
+        };
+      }
+
+      function formatTime12(hhmm) {
+        const [hRaw, mRaw] = String(hhmm || "07:30").split(":").map(Number);
+        const h = isNaN(hRaw) ? 7 : hRaw;
+        const m = isNaN(mRaw) ? 30 : mRaw;
+        const suffix = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 || 12;
+        return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+      }
+
+      function getCoachingDurationHrs(cfg) {
+        const [sh, sm] = String(cfg.start || "07:30").split(":").map(Number);
+        const [eh, em] = String(cfg.end || "13:30").split(":").map(Number);
+        let diffMin = (eh * 60 + em) - (sh * 60 + sm);
+        if (diffMin <= 0) diffMin = 360;
+        return Math.max(0.5, Math.round((diffMin / 60) * 4) / 4);
+      }
+
+      function hasCoachingOn(dateISO, st = state) {
+        const cfg = getCoachingConfig(st);
+        if (!cfg.enabled) return false;
+        const [y, m, d] = dateISO.split("-").map(Number);
+        const dow = new Date(y, m - 1, d).getDay();
+        return cfg.days.includes(dow);
+      }
+
+      function makeCoachingTask(dateISO, st = state) {
+        const cfg = getCoachingConfig(st);
+        const start12 = formatTime12(cfg.start);
+        const end12 = formatTime12(cfg.end);
+        return {
+          id: uid("t"),
+          date: dateISO,
+          slot: "Morning",
+          subject: "Coaching",
+          type: "Coaching",
+          title: `${cfg.label} (${start12} – ${end12})`,
+          duration: getCoachingDurationHrs(cfg),
+          priority: "high",
+          isCoaching: true,
+          reason: `${start12}–${end12}`,
+          done: false
+        };
+      }
+
+      function isCoachingTask(t) {
+        return Boolean(t && (t.isCoaching || t.subject === "Coaching" || t.type === "Coaching"));
+      }
+
+      function syncCoachingAcrossDates(st, dates) {
+        const cfg = getCoachingConfig(st);
+        const dateSet = new Set(dates);
+        // Remove old incomplete auto-coaching entries inside target range
+        st.tasks = st.tasks.filter(t => !(dateSet.has(t.date) && t.isCoaching && !t.done));
+        if (!cfg.enabled) return;
+
+        dates.forEach(dateISO => {
+          if (!hasCoachingOn(dateISO, st)) return;
+          const alreadyHasCoaching = st.tasks.some(t => t.date === dateISO && t.isCoaching);
+          if (alreadyHasCoaching) return;
+          // Shift any incomplete non-coaching Morning task to an open afternoon/evening/night slot
+          const dayTasks = st.tasks.filter(t => t.date === dateISO);
+          const morningSelf = dayTasks.filter(t => t.slot === "Morning" && !isCoachingTask(t) && !t.done);
+          morningSelf.forEach(mt => {
+            const taken = new Set(st.tasks.filter(x => x.date === dateISO && x.id !== mt.id).map(x => x.slot));
+            const fallback = ["Afternoon", "Evening", "Night"].find(s => !taken.has(s)) || "Afternoon";
+            mt.slot = fallback;
+          });
+          st.tasks.unshift(makeCoachingTask(dateISO, st));
+        });
       }
 
       let storageAvailable = true;
@@ -1910,7 +2053,19 @@
           const raw = window.localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.settings && parsed.chapters) return parsed;
+            if (parsed && parsed.settings && parsed.chapters) {
+              // One-time non-destructive migration to add user's 7:30 AM – 1:30 PM coaching schedule
+              if (!parsed.settings.coaching) {
+                parsed.settings.coaching = defaultCoaching();
+                const today = toLocalISO();
+                const [y, m, d] = today.split("-").map(Number);
+                const monOffset = -((new Date(y, m - 1, d).getDay() + 6) % 7);
+                const weekDates = Array.from({ length: 7 }, (_, i) => addDaysISO(today, monOffset + i));
+                syncCoachingAcrossDates(parsed, weekDates.filter(dt => dt >= today));
+                try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
+              }
+              return parsed;
+            }
           }
         } catch (e) {
           storageAvailable = false;
@@ -1940,7 +2095,8 @@
             examLabel: `NEET ${examYear}`,
             examDate,
             targetScore: 660,
-            dailyHours: 8
+            dailyHours: 5.5, // realistic post-coaching self-study target
+            coaching: defaultCoaching()
           },
           chapters,
           tasks: [],
@@ -1980,22 +2136,25 @@
           };
         });
 
-        // Today + surrounding week tasks
+        // Today + surrounding week tasks (post-coaching realistic rhythm: Coaching 7:30–1:30 Mon–Sat)
         st.tasks = [
-          { id: uid("t"), date: today, slot: "Morning", subject: "Botany", type: "NCERT Reading", title: "Molecular Basis of Inheritance — Replication & Transcription", duration: 2, priority: "high", done: true },
-          { id: uid("t"), date: today, slot: "Afternoon", subject: "Physics", type: "PYQs", title: "Current Electricity PYQs (2016–2026) + error check", duration: 1.5, priority: "high", done: true },
-          { id: uid("t"), date: today, slot: "Evening", subject: "Chemistry", type: "MCQ Practice", title: "Coordination Compounds — CFT & isomerism drill (45 Qs)", duration: 1.5, priority: "normal", done: false },
-          { id: uid("t"), date: today, slot: "Night", subject: "Zoology", type: "Revision", title: "Structural Org. (Frog & Cockroach) flashcards", duration: 1, priority: "high", done: false },
-          { id: uid("t"), date: addDaysISO(today, -1), slot: "Morning", subject: "Physics", type: "Revision", title: "Thermodynamics formula sheet + sign rules", duration: 1.5, priority: "normal", done: true },
+          { id: uid("t"), date: today, slot: "Afternoon", subject: "Physics", type: "PYQs", title: "Current Electricity PYQs (2016–2026) + error check", duration: 2, priority: "high", done: true },
+          { id: uid("t"), date: today, slot: "Evening", subject: "Chemistry", type: "MCQ Practice", title: "Coordination Compounds — CFT & coaching notes drill (45 Qs)", duration: 2, priority: "normal", done: false },
+          { id: uid("t"), date: today, slot: "Night", subject: "Zoology", type: "Revision", title: "Structural Org. (Frog & Cockroach) flashcards", duration: 1.5, priority: "high", done: false },
+          { id: uid("t"), date: addDaysISO(today, -1), slot: "Afternoon", subject: "Physics", type: "Revision", title: "Thermodynamics formula sheet + sign rules", duration: 1.5, priority: "normal", done: true },
           { id: uid("t"), date: addDaysISO(today, -1), slot: "Evening", subject: "Botany", type: "PYQs", title: "Biotechnology: Principles & Processes MCQs", duration: 2, priority: "high", done: true },
-          { id: uid("t"), date: addDaysISO(today, -2), slot: "Morning", subject: "Chemistry", type: "NCERT Reading", title: "Chemical Bonding VSEPR & MOT exceptions", duration: 2, priority: "high", done: true },
+          { id: uid("t"), date: addDaysISO(today, -2), slot: "Afternoon", subject: "Chemistry", type: "NCERT Reading", title: "Chemical Bonding VSEPR & MOT exceptions", duration: 2, priority: "high", done: true },
           { id: uid("t"), date: addDaysISO(today, -3), slot: "Afternoon", subject: "Zoology", type: "MCQ Practice", title: "Human Reproduction diagram-based MCQs", duration: 1.5, priority: "normal", done: true },
           { id: uid("t"), date: addDaysISO(today, -4), slot: "Evening", subject: "Physics", type: "Error Analysis", title: "Mock #5 negative-marks autopsy", duration: 1.5, priority: "high", done: true },
-          { id: uid("t"), date: addDaysISO(today, -5), slot: "Morning", subject: "Botany", type: "Revision", title: "Plant Kingdom life cycles & examples table", duration: 2, priority: "normal", done: true },
-          { id: uid("t"), date: addDaysISO(today, 1), slot: "Morning", subject: "Chemistry", type: "PYQs", title: "Ionic Equilibrium buffer & Ksp numericals", duration: 2, priority: "high", done: false },
-          { id: uid("t"), date: addDaysISO(today, 1), slot: "Evening", subject: "Physics", type: "MCQ Practice", title: "Rotational Motion rolling & torque (35 Qs)", duration: 1.5, priority: "high", done: false },
-          { id: uid("t"), date: addDaysISO(today, 2), slot: "Morning", subject: "Botany", type: "Mock Test", title: "Full Syllabus Mock Test #6 (2:00–5:00 PM)", duration: 3, priority: "high", done: false }
+          { id: uid("t"), date: addDaysISO(today, 1), slot: "Afternoon", subject: "Chemistry", type: "PYQs", title: "Ionic Equilibrium buffer & Ksp numericals", duration: 2, priority: "high", done: false },
+          { id: uid("t"), date: addDaysISO(today, 1), slot: "Evening", subject: "Physics", type: "MCQ Practice", title: "Rotational Motion rolling & torque (35 Qs)", duration: 2, priority: "high", done: false },
+          { id: uid("t"), date: addDaysISO(today, 1), slot: "Night", subject: "Botany", type: "NCERT Reading", title: "Molecular Basis of Inheritance — Replication & Lac Operon", duration: 1.5, priority: "high", done: false }
         ];
+        // Add Morning Coaching (7:30 AM – 1:30 PM) across current Mon–Sat week
+        const [ty, tm, td] = today.split("-").map(Number);
+        const monShift = -((new Date(ty, tm - 1, td).getDay() + 6) % 7);
+        const currentWeek = Array.from({ length: 7 }, (_, i) => addDaysISO(today, monShift + i));
+        syncCoachingAcrossDates(st, currentWeek);
 
         // 5 sample mocks showing upward momentum
         st.mocks = [
@@ -2310,9 +2469,9 @@
         const overall = computeOverallStats();
         const today = toLocalISO();
         const studyMin = getTodayStudyMinutes();
-        const taskDoneHrs = state.tasks.filter(t => t.date === today && t.done).reduce((a, t) => a + t.duration, 0);
+        const taskDoneHrs = state.tasks.filter(t => t.date === today && t.done && !isCoachingTask(t)).reduce((a, t) => a + t.duration, 0);
         const displayHrs = Math.max(studyMin / 60, taskDoneHrs);
-        const targetHrs = state.settings.dailyHours || 8;
+        const targetHrs = state.settings.dailyHours || 5.5;
         const hrsPct = Math.min(100, Math.round((displayHrs / targetHrs) * 100));
 
         document.getElementById("kpi-syllabus-pct").textContent = `${overall.pct}%`;
@@ -2628,17 +2787,20 @@
       function renderSubjectBalance(tasks, barId, legendId) {
         const hrs = { Physics: 0, Chemistry: 0, Botany: 0, Zoology: 0 };
         let total = 0;
+        let coachingHrs = 0;
         tasks.forEach(t => {
           const d = Number(t.duration || 0);
+          if (isCoachingTask(t)) { coachingHrs += d; return; }
           if (hrs[t.subject] !== undefined) hrs[t.subject] += d;
           total += d;
         });
         const barEl = document.getElementById(barId);
         const legEl = document.getElementById(legendId);
         if (!barEl || !legEl) return;
+        const coachNote = coachingHrs > 0 ? `<span class="subj-coaching inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full subj-dot"></span>Coaching ${coachingHrs.toFixed(1)}h</span>` : "";
         if (total <= 0) {
           barEl.innerHTML = "";
-          legEl.innerHTML = `<span>No hours scheduled yet — recommended split: Bio 50% · Phy 25% · Chem 25%</span>`;
+          legEl.innerHTML = `<div class="flex items-center gap-3 flex-wrap">${coachNote}<span>No self-study scheduled yet — target: Bio 50% · Phy 25% · Chem 25%</span></div>`;
           return;
         }
         barEl.innerHTML = SUBJECTS.filter(s => hrs[s] > 0).map(s =>
@@ -2649,14 +2811,14 @@
         const items = SUBJECTS.map(s =>
           `<span class="${subjectClass(s)} inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full subj-dot"></span>${s.slice(0, 3)} ${hrs[s].toFixed(1)}h</span>`
         ).join("");
-        legEl.innerHTML = `<div class="flex items-center gap-3 flex-wrap">${items}</div><span>Bio share: <strong class="text-[var(--foreground)]">${bioPct}%</strong> (NEET: 50%)</span>`;
+        legEl.innerHTML = `<div class="flex items-center gap-3 flex-wrap">${items}${coachNote}</div><span>Bio share: <strong class="text-[var(--foreground)]">${bioPct}%</strong> (self-study)</span>`;
       }
 
       function renderCarryoverBanner() {
         const banner = document.getElementById("carryover-banner");
         const today = toLocalISO();
         if (!banner) return;
-        const overdueTasks = state.tasks.filter(t => !t.done && t.date < today && t.date >= addDaysISO(today, -3));
+        const overdueTasks = state.tasks.filter(t => !t.done && !isCoachingTask(t) && t.date < today && t.date >= addDaysISO(today, -3));
         if (ui.selectedDate !== today || !overdueTasks.length || ui.carryoverDismissedFor === today) {
           banner.classList.add("hidden");
           banner.classList.remove("flex");
@@ -2727,19 +2889,26 @@
         renderWeekStrip();
         const date = ui.selectedDate;
         const allDayTasks = state.tasks.filter(t => t.date === date);
-        const totalHrs = allDayTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
-        const doneHrs = allDayTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
-        const goalHrs = state.settings.dailyHours || 8;
+        const selfTasks = allDayTasks.filter(t => !isCoachingTask(t));
+        const coachHrs = allDayTasks.filter(t => isCoachingTask(t)).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const totalHrs = selfTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+        const doneHrs = selfTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const goalHrs = state.settings.dailyHours || 5.5;
         const pct = totalHrs > 0 ? Math.round((doneHrs / totalHrs) * 100) : 0;
         const phase = getExamPhase();
+        const cfg = getCoachingConfig();
+        const coachingToday = hasCoachingOn(date);
 
         document.getElementById("daily-heading").textContent = formatFullDay(date);
         const phaseBadge = document.getElementById("daily-phase-badge");
-        phaseBadge.textContent = isSundayISO(date)
+        phaseBadge.textContent = isSundayISO(date) && !coachingToday
           ? "Sunday Mock Day"
-          : `${phase.label}${phase.daysLeft > 0 ? ` · ${phase.daysLeft}d left` : ""}`;
-        document.getElementById("daily-subheading").textContent = `${allDayTasks.filter(t => t.done).length}/${allDayTasks.length} blocks done · ${doneHrs.toFixed(1)}h completed · ${totalHrs.toFixed(1)}h planned of ${goalHrs}h target`;
-        document.getElementById("daily-goal-label").textContent = `${doneHrs.toFixed(1)}h / ${totalHrs.toFixed(1)}h`;
+          : coachingToday
+            ? `Coaching ${formatTime12(cfg.start)} – ${formatTime12(cfg.end)}`
+            : `${phase.label}${phase.daysLeft > 0 ? ` · ${phase.daysLeft}d left` : ""}`;
+        const coachPart = coachHrs > 0 ? `${coachHrs.toFixed(1)}h coaching · ` : "";
+        document.getElementById("daily-subheading").textContent = `${coachPart}${doneHrs.toFixed(1)}h / ${totalHrs.toFixed(1)}h self-study done (goal: ${goalHrs}h)`;
+        document.getElementById("daily-goal-label").textContent = `Self-study ${doneHrs.toFixed(1)}h / ${totalHrs.toFixed(1)}h`;
         document.getElementById("daily-pct-text").textContent = `${pct}%`;
         document.getElementById("daily-progress-bar").style.width = `${pct}%`;
 
@@ -2753,14 +2922,15 @@
           if (ui.planFilter === "All") return true;
           if (ui.planFilter === "pending") return !t.done;
           if (ui.planFilter === "done") return t.done;
+          if (ui.planFilter === "Coaching") return isCoachingTask(t);
           return t.subject === ui.planFilter;
         });
 
         const slotMeta = {
-          Morning: "6:00 AM – 11:00 AM · Peak focus",
-          Afternoon: isSundayISO(date) ? "2:00 PM – 5:00 PM · NEET exam window" : "12:00 PM – 4:00 PM · Exam conditioning",
-          Evening: "4:00 PM – 8:00 PM · Practice & errors",
-          Night: "8:00 PM – 11:00 PM · Spaced recall"
+          Morning: coachingToday ? `${formatTime12(cfg.start)} – ${formatTime12(cfg.end)} · Coaching classes` : "6:00 AM – 11:00 AM · Peak focus",
+          Afternoon: isSundayISO(date) ? "2:00 PM – 5:00 PM · NEET exam window" : (coachingToday ? "2:00 PM – 5:00 PM · Lunch, rest & self-study" : "12:00 PM – 4:00 PM · Exam conditioning"),
+          Evening: coachingToday ? "5:00 PM – 8:00 PM · Notes revision & PYQs" : "4:00 PM – 8:00 PM · Practice & errors",
+          Night: coachingToday ? "8:30 PM – 11:00 PM · NCERT & spaced recall" : "8:00 PM – 11:00 PM · Spaced recall"
         };
 
         document.getElementById("daily-slots-container").innerHTML = SLOTS.map((slot, slotIdx) => {
@@ -2831,13 +3001,16 @@
         const sundayISO = addDaysISO(mondayISO, 6);
         const today = toLocalISO();
         const weekTasks = state.tasks.filter(t => t.date >= mondayISO && t.date <= sundayISO);
-        const weekHrs = weekTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
-        const weekDoneHrs = weekTasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
-        const weeklyTarget = (state.settings.dailyHours || 8) * 7;
+        const weekSelf = weekTasks.filter(t => !isCoachingTask(t));
+        const weekCoachHrs = weekTasks.filter(t => isCoachingTask(t)).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const weekHrs = weekSelf.reduce((a, t) => a + Number(t.duration || 0), 0);
+        const weekDoneHrs = weekSelf.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const weeklyTarget = (state.settings.dailyHours || 5.5) * 7;
         const pct = weekHrs > 0 ? Math.round((weekDoneHrs / weekHrs) * 100) : 0;
 
         document.getElementById("weekly-heading").textContent = `${formatNiceDate(mondayISO)} – ${formatNiceDate(sundayISO)}`;
-        document.getElementById("weekly-total-hours").textContent = `${weekDoneHrs.toFixed(1)}h done · ${weekHrs.toFixed(1)}h scheduled of ${weeklyTarget.toFixed(0)}h weekly goal (${pct}%)`;
+        const coachSummary = weekCoachHrs > 0 ? `${weekCoachHrs.toFixed(0)}h coaching · ` : "";
+        document.getElementById("weekly-total-hours").textContent = `${coachSummary}${weekDoneHrs.toFixed(1)}h done · ${weekHrs.toFixed(1)}h self-study of ${weeklyTarget.toFixed(0)}h goal (${pct}%)`;
         renderSubjectBalance(weekTasks, "weekly-balance-bar", "weekly-balance-legend");
 
         document.getElementById("weekly-grid").innerHTML = Array.from({ length: 7 }, (_, i) => {
@@ -3087,6 +3260,7 @@
         }
 
         const planned = [];
+        const coachCfg = getCoachingConfig();
         dates.forEach((dateISO, dIdx) => {
           const existingDay = state.tasks.filter(t => t.date === dateISO);
           const occupiedSlots = new Set(
@@ -3094,23 +3268,32 @@
           );
 
           const isSun = isSundayISO(dateISO);
+          const hasCoach = hasCoachingOn(dateISO);
           const dayBlocks = [];
 
-          if (isSun && includeSundayMock) {
+          if (hasCoach) {
+            dayBlocks.push(makeCoachingTask(dateISO));
+          }
+
+          if (isSun && includeSundayMock && !hasCoach) {
             const revPick = pickBest(dateISO, null, true);
             const errSubj = signals.weakestSubject || "Physics";
             const errPick = pickBest(dateISO, errSubj, false);
             dayBlocks.push(
-              { slot: "Morning", subject: revPick.ch.subject, chapterId: revPick.ch.id, type: "Revision", title: `${revPick.ch.title} — pre-mock formula/NCERT scan`, duration: Math.min(2, Math.max(1, Math.round(dailyHours * 0.22 * 2) / 2)), priority: "high", reason: "Pre-mock warm-up" },
+              { slot: "Morning", subject: revPick.ch.subject, chapterId: revPick.ch.id, type: "Revision", title: `${revPick.ch.title} — pre-mock formula/NCERT scan`, duration: Math.min(2, Math.max(1, Math.round(dailyHours * 0.25 * 2) / 2)), priority: "high", reason: "Pre-mock warm-up" },
               { slot: "Afternoon", subject: "Botany", chapterId: "", type: "Mock Test", title: "Full Syllabus NEET Mock Test (2:00–5:00 PM)", duration: 3, priority: "high", reason: "Sunday NEET slot" },
               { slot: "Evening", subject: errSubj, chapterId: errPick.ch.id, type: "Error Analysis", title: `Mock autopsy & negative-marks review (${errSubj} focus)`, duration: 1.5, priority: "high", reason: "Fix −1 errors" }
             );
           } else {
-            const useThree = dailyHours < 4.5;
-            const durs = computeDurations(dailyHours, useThree ? 3 : 4);
+            const slotsToUse = hasCoach
+              ? ["Afternoon", "Evening", "Night"]
+              : (dailyHours < 4.5 ? ["Morning", "Afternoon", "Night"] : SLOTS);
+            const durs = computeDurations(dailyHours, slotsToUse.length);
             // Subject sequence rotated smoothly with weakness weighting
             const orderSubjs = strategy === "balanced"
-              ? [dIdx % 2 === 0 ? "Botany" : "Zoology", "Physics", "Chemistry", dIdx % 2 === 0 ? "Zoology" : "Botany"]
+              ? (slotsToUse.length === 3
+                ? (dIdx % 3 === 0 ? ["Physics", "Chemistry", "Botany"] : dIdx % 3 === 1 ? ["Chemistry", "Zoology", "Physics"] : ["Botany", "Physics", "Zoology"])
+                : [dIdx % 2 === 0 ? "Botany" : "Zoology", "Physics", "Chemistry", dIdx % 2 === 0 ? "Zoology" : "Botany"])
               : (() => {
                   const sorted = [...SUBJECTS].sort((a, b) => (subjWeight[b] - scheduledSubjRecent[b] * 0.08) - (subjWeight[a] - scheduledSubjRecent[a] * 0.08));
                   const bioAlt = dIdx % 2 === 0 ? "Botany" : "Zoology";
@@ -3122,7 +3305,6 @@
                   ];
                 })();
 
-            const slotsToUse = useThree ? ["Morning", "Afternoon", "Night"] : SLOTS;
             slotsToUse.forEach((slot, sIdx) => {
               const onlyRev = slot === "Night" || strategy === "revision";
               const best = pickBest(dateISO, orderSubjs[sIdx], onlyRev);
@@ -3148,14 +3330,14 @@
           });
         });
 
-        return { dates, planned, signals };
+        return { dates, planned, signals, coachCfg };
       }
 
       function renderAutoPlanPreview() {
         const opts = {
           scope: document.getElementById("ap-scope").value,
           strategy: document.getElementById("ap-strategy").value,
-          dailyHours: Number(document.getElementById("ap-hours").value) || 8,
+          dailyHours: Number(document.getElementById("ap-hours").value) || 5.5,
           mode: document.getElementById("ap-mode").value,
           includeSundayMock: document.getElementById("ap-sunday-mock").checked,
           anchorDate: ui.selectedDate
@@ -3166,20 +3348,25 @@
 
         // Diagnostics box
         const s = result.signals;
+        const c = result.coachCfg;
         const mockLine = s.weakestSubject
           ? `Mock gap detected: <strong>${s.weakestSubject}</strong> (${s.mockAvgPct[s.weakestSubject]}%) vs <strong>${s.strongestSubject}</strong> (${s.mockAvgPct[s.strongestSubject]}%) — weighting ${s.weakestSubject} higher.`
           : `No full mock scores yet — using NEET marks weightage (Bio 50%, Phy 25%, Chem 25%) and chapter flags.`;
+        const coachLine = c.enabled && c.days.length
+          ? `<p class="text-[var(--foreground)]">Morning blocked: <strong>${esc(c.label)} (${formatTime12(c.start)} – ${formatTime12(c.end)})</strong> · self-study scheduled in Afternoon, Evening &amp; Night.</p>`
+          : "";
         document.getElementById("ap-insights").innerHTML = `
           <div class="flex items-center justify-between flex-wrap gap-1.5">
             <span class="font-semibold text-[var(--foreground)]">Smart Diagnostics</span>
             <span class="reason-chip px-2 py-0.5 rounded-full tabular-nums">${s.phase.label}${s.phase.daysLeft > 0 ? ` · ${s.phase.daysLeft}d to NEET` : ""}</span>
           </div>
+          ${coachLine}
           <p class="text-[var(--muted-foreground)]">${mockLine}</p>
           <p class="text-[var(--muted-foreground)] tabular-nums">Attention queue: <strong class="text-[var(--foreground)]">${s.overdueRev}</strong> overdue revisions · <strong class="text-[var(--foreground)]">${s.weakCh}</strong> weak chapters · <strong class="text-[var(--foreground)]">${s.unfixedMistakes}</strong> unfixed mistakes.</p>
         `;
 
-        const totHrs = result.planned.reduce((a, b) => a + b.duration, 0);
-        document.getElementById("ap-preview-summary").textContent = `${result.planned.length} blocks · ${totHrs.toFixed(1)}h across ${result.dates.length} day${result.dates.length > 1 ? "s" : ""}`;
+        const selfPlannedHrs = result.planned.filter(b => !isCoachingTask(b)).reduce((a, b) => a + b.duration, 0);
+        document.getElementById("ap-preview-summary").textContent = `${result.planned.length} blocks · ${selfPlannedHrs.toFixed(1)}h self-study across ${result.dates.length} day${result.dates.length > 1 ? "s" : ""}`;
         const prev = document.getElementById("ap-preview");
         if (!result.planned.length) {
           prev.innerHTML = `<div class="surface-subtle p-4 text-xs text-[var(--muted-foreground)] text-center">All slots in the selected range already have blocks. Switch "Existing Blocks" to <strong>Replace incomplete blocks</strong> to regenerate.</div>`;
@@ -3194,7 +3381,7 @@
             <div class="surface-subtle p-2.5 space-y-1.5">
               <div class="text-xs font-semibold flex justify-between">
                 <span>${formatNiceDate(d)}${isSundayISO(d) ? " · Sun" : ""}</span>
-                <span class="text-[var(--muted-foreground)] tabular-nums">${list.reduce((a, x) => a + x.duration, 0).toFixed(1)}h</span>
+                <span class="text-[var(--muted-foreground)] tabular-nums">${list.filter(x => !isCoachingTask(x)).reduce((a, x) => a + x.duration, 0).toFixed(1)}h self-study</span>
               </div>
               ${list.map(b => `
                 <div class="flex items-start justify-between gap-2 text-xs py-1 border-t border-[var(--card-border)]">
@@ -3215,7 +3402,7 @@
 
       function openAutoPlanModal(defaultScope = "day") {
         document.getElementById("ap-scope").value = defaultScope;
-        document.getElementById("ap-hours").value = String(Math.max(3, Math.min(14, state.settings.dailyHours || 8)));
+        document.getElementById("ap-hours").value = String(Math.max(2, Math.min(12, state.settings.dailyHours || 5.5)));
         document.getElementById("ap-strategy").value = "adaptive";
         document.getElementById("ap-mode").value = "fill";
         document.getElementById("ap-sunday-mock").checked = true;
@@ -3868,10 +4055,18 @@
       }
 
       function openSettingsModal() {
+        const coach = getCoachingConfig();
         document.getElementById("set-exam-label").value = state.settings.examLabel;
         document.getElementById("set-exam-date").value = state.settings.examDate;
         document.getElementById("set-target-score").value = state.settings.targetScore;
         document.getElementById("set-daily-hours").value = state.settings.dailyHours;
+        document.getElementById("set-coaching-enabled").checked = coach.enabled;
+        document.getElementById("set-coaching-start").value = coach.start;
+        document.getElementById("set-coaching-end").value = coach.end;
+        document.getElementById("set-coaching-label").value = coach.label;
+        document.querySelectorAll("[data-coaching-day]").forEach(btn => {
+          btn.dataset.active = String(coach.days.includes(Number(btn.dataset.coachingDay)));
+        });
         document.getElementById("storage-status-note").textContent = storageAvailable
           ? "Changes save automatically in your browser. Export JSON anytime for an offline backup."
           : "Browser storage is restricted in this preview — use Export JSON to save your plan offline.";
@@ -3974,7 +4169,7 @@
           const prevSnapshot = state.tasks.map(t => ({ ...t }));
           let moved = 0;
           state.tasks.forEach(t => {
-            if (!t.done && t.date < today && t.date >= addDaysISO(today, -3)) {
+            if (!t.done && !isCoachingTask(t) && t.date < today && t.date >= addDaysISO(today, -3)) {
               t.date = today;
               moved++;
             }
@@ -3995,13 +4190,13 @@
 
         document.getElementById("btn-clear-day").addEventListener("click", () => {
           const date = ui.selectedDate;
-          const toClear = state.tasks.filter(t => t.date === date && !t.done);
-          if (!toClear.length) { showToast("No incomplete blocks to clear on this day."); return; }
+          const toClear = state.tasks.filter(t => t.date === date && !t.done && !isCoachingTask(t));
+          if (!toClear.length) { showToast("No incomplete self-study blocks to clear on this day."); return; }
           const prevSnapshot = state.tasks.map(t => ({ ...t }));
-          state.tasks = state.tasks.filter(t => !(t.date === date && !t.done));
+          state.tasks = state.tasks.filter(t => !(t.date === date && !t.done && !isCoachingTask(t)));
           saveState();
           renderActiveTab();
-          showToast(`Cleared ${toClear.length} incomplete block${toClear.length > 1 ? "s" : ""}.`, () => {
+          showToast(`Cleared ${toClear.length} incomplete self-study block${toClear.length > 1 ? "s" : ""}.`, () => {
             state.tasks = prevSnapshot;
             saveState();
             renderActiveTab();
@@ -4260,17 +4455,41 @@
           showToast(`Logged ${mins} min for ${subj}.`);
         });
 
+        // Coaching day chips inside Settings modal
+        document.querySelectorAll("[data-coaching-day]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            btn.dataset.active = String(btn.dataset.active !== "true");
+          });
+        });
+
         // Settings submit & backups
         document.getElementById("form-settings").addEventListener("submit", e => {
           e.preventDefault();
           state.settings.examLabel = document.getElementById("set-exam-label").value.trim() || "NEET 2027";
           state.settings.examDate = document.getElementById("set-exam-date").value;
           state.settings.targetScore = Math.max(180, Math.min(720, Number(document.getElementById("set-target-score").value) || 660));
-          state.settings.dailyHours = Math.max(1, Math.min(16, Number(document.getElementById("set-daily-hours").value) || 8));
+          state.settings.dailyHours = Math.max(1, Math.min(16, Number(document.getElementById("set-daily-hours").value) || 5.5));
+          const days = Array.from(document.querySelectorAll('[data-coaching-day][data-active="true"]'))
+            .map(b => Number(b.dataset.coachingDay))
+            .sort((a, b) => a - b);
+          const start = document.getElementById("set-coaching-start").value || "07:30";
+          const end = document.getElementById("set-coaching-end").value || "13:30";
+          const label = document.getElementById("set-coaching-label").value.trim() || "Coaching Classes";
+          const enabled = document.getElementById("set-coaching-enabled").checked;
+          state.settings.coaching = { enabled, start, end, label, days };
+          const today = toLocalISO();
+          const syncSet = new Set();
+          for (let i = 0; i < 14; i++) syncSet.add(addDaysISO(today, i));
+          const selMon = getMondayISO(ui.selectedDate);
+          for (let i = 0; i < 7; i++) {
+            const dt = addDaysISO(selMon, i);
+            if (dt >= today) syncSet.add(dt);
+          }
+          syncCoachingAcrossDates(state, Array.from(syncSet).sort());
           saveState();
           closeModal("modal-settings");
           renderActiveTab();
-          showToast("Settings saved.");
+          showToast(enabled && days.length ? `Saved & synced ${label} (${formatTime12(start)} – ${formatTime12(end)}).` : "Settings saved & schedule updated.");
         });
 
         document.getElementById("btn-export-json").addEventListener("click", () => {
@@ -4294,6 +4513,9 @@
             try {
               const parsed = JSON.parse(String(reader.result));
               if (!parsed || !parsed.settings || !parsed.chapters) throw new Error("Invalid format");
+              if (!parsed.settings.coaching) {
+                parsed.settings.coaching = defaultCoaching();
+              }
               state = parsed;
               saveState();
               closeModal("modal-settings");
