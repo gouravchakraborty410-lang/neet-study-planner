@@ -631,6 +631,33 @@
       cursor: pointer;
     }
 
+    .prompt-box {
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, #4285f4 8%, color-mix(in srgb, var(--card) 34%, transparent)) 0%,
+        color-mix(in srgb, #9b72cb 7%, color-mix(in srgb, var(--content) 24%, transparent)) 100%
+      );
+      border: 1px solid color-mix(in srgb, #4285f4 24%, color-mix(in srgb, var(--foreground) 12%, transparent));
+      border-radius: 14px;
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 62%, transparent);
+    }
+
+    .prompt-chip {
+      border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      background-color: color-mix(in srgb, var(--card) 28%, transparent);
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+
+    .prompt-chip:hover {
+      color: var(--foreground);
+      border-color: color-mix(in srgb, #4285f4 42%, transparent);
+      background-color: color-mix(in srgb, #4285f4 10%, color-mix(in srgb, var(--card) 42%, transparent));
+    }
+
     .week-col-active {
       border-color: rgba(66, 133, 244, 0.52) !important;
       box-shadow:
@@ -1494,6 +1521,38 @@
       <!-- Diagnostic Insight Summary -->
       <div id="ap-insights" class="surface-subtle p-3.5 text-xs space-y-1.5"></div>
 
+      <!-- Direct Prompt Scheduler (local rule parser, not a chatbot) -->
+      <div class="prompt-box p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5 font-medium text-[var(--foreground)]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="url(#gemini-spark-grad)" aria-hidden="true">
+              <path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z"></path>
+            </svg>
+            <span>Prompt Schedule</span>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]">Instant command · Not a chatbot</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            id="ap-prompt-input"
+            type="text"
+            autocomplete="off"
+            placeholder="e.g. Physics weak chapters 4h next 3 days, or No coaching tomorrow 8h Organic"
+            class="form-input flex-1 min-w-0 px-3 py-2 text-xs"
+          />
+          <button id="btn-ap-run-prompt" type="button" class="btn-primary text-xs font-medium px-3 py-2 rounded-xl cursor-pointer shrink-0">Parse</button>
+          <button id="btn-ap-clear-prompt" type="button" class="hidden btn-ghost text-xs px-2 py-2 rounded-lg cursor-pointer shrink-0" title="Clear prompt">Clear</button>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-prompt-example="Focus on Physics weak chapters for 4h next 3 days" class="prompt-chip text-[11px] px-2 py-0.5 rounded-full cursor-pointer">Weak Physics 4h 3d</button>
+          <button type="button" data-prompt-example="Organic Chemistry and Biology revision for 5 days, 5.5h" class="prompt-chip text-[11px] px-2 py-0.5 rounded-full cursor-pointer">Organic + Bio rev</button>
+          <button type="button" data-prompt-example="No coaching tomorrow, 8h balanced PCB, replace" class="prompt-chip text-[11px] px-2 py-0.5 rounded-full cursor-pointer">No coaching tomorrow</button>
+          <button type="button" data-prompt-example="High yield PYQs for this week, skip Sunday mock" class="prompt-chip text-[11px] px-2 py-0.5 rounded-full cursor-pointer">High-yield PYQs</button>
+          <button type="button" data-prompt-example="Class 12 NCERT reading for 4 days, 6h daily" class="prompt-chip text-[11px] px-2 py-0.5 rounded-full cursor-pointer">Class 12 NCERT</button>
+        </div>
+        <div id="ap-prompt-summary" class="hidden text-xs pt-1 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
       <!-- Controls -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <label class="space-y-1">
@@ -2191,6 +2250,8 @@
         carryoverDismissedFor: "",
         dragTaskId: null,
         pendingAutoPlan: null,
+        autoPlanPromptText: "",
+        autoPlanParsed: null,
         mockChartMode: "total",
         editingChapterId: null,
         filters: {
@@ -3112,15 +3173,426 @@
         return [m, a, e, n];
       }
 
+      const PROMPT_UNIT_ALIASES = [
+        { unit: "Organic", subject: "Chemistry", patterns: ["organic chemistry", "organic chem", "organic", "goc"] },
+        { unit: "Inorganic", subject: "Chemistry", patterns: ["inorganic chemistry", "inorganic chem", "inorganic", "p block", "p-block", "d and f", "d-and-f"] },
+        { unit: "Physical", subject: "Chemistry", patterns: ["physical chemistry", "physical chem", "mole concept"] },
+        { unit: "Mechanics", subject: "Physics", patterns: ["mechanics", "kinematics"] },
+        { unit: "Bulk Matter", subject: "Physics", patterns: ["bulk matter"] },
+        { unit: "Thermal", subject: "Physics", patterns: ["thermal physics", "thermal", "ktg"] },
+        { unit: "Osc. & Waves", subject: "Physics", patterns: ["osc & waves", "oscillations and waves"] },
+        { unit: "Electrostatics", subject: "Physics", patterns: ["electrostatics", "electrostatic"] },
+        { unit: "Magnetism", subject: "Physics", patterns: ["magnetism"] },
+        { unit: "EM Waves", subject: "Physics", patterns: ["em waves", "emw"] },
+        { unit: "Optics", subject: "Physics", patterns: ["optics"] },
+        { unit: "Modern Physics", subject: "Physics", patterns: ["modern physics", "modern phy"] },
+        { unit: "Electronics", subject: "Physics", patterns: ["electronics"] },
+        { unit: "Diversity", subject: "Botany", patterns: ["diversity"] },
+        { unit: "Plant Struct.", subject: "Botany", patterns: ["plant struct", "plant morphology"] },
+        { unit: "Cell Biology", subject: "Botany", patterns: ["cell biology", "cell bio"] },
+        { unit: "Plant Phys.", subject: "Botany", patterns: ["plant physiology", "plant phys"] },
+        { unit: "Reproduction", subject: "Zoology", patterns: ["reproduction", "repro"] },
+        { unit: "Genetics", subject: "Botany", patterns: ["genetics", "mendel"] },
+        { unit: "Biotech", subject: "Botany", patterns: ["biotechnology", "biotech"] },
+        { unit: "Ecology", subject: "Botany", patterns: ["ecology"] },
+        { unit: "Human Phys.", subject: "Zoology", patterns: ["human physiology", "human phys"] },
+        { unit: "Welfare", subject: "Zoology", patterns: ["welfare"] }
+      ];
+
+      const PROMPT_CHAPTER_ALIASES = {
+        "vectors": "Motion in a Plane",
+        "kinematics": "Motion in a Straight Line",
+        "nlm": "Laws of Motion",
+        "wep": "Work, Energy and Power",
+        "com": "System of Particles and Rotational Motion",
+        "rotational": "System of Particles and Rotational Motion",
+        "ray optics": "Ray Optics and Optical Instruments",
+        "wave optics": "Wave Optics",
+        "shm": "Oscillations",
+        "emi": "Electromagnetic Induction",
+        "emw": "Electromagnetic Waves",
+        "logic gates": "Semiconductor Electronics",
+        "semiconductors": "Semiconductor Electronics",
+        "semiconductor": "Semiconductor Electronics",
+        "capacitor": "Electrostatic Potential and Capacitance",
+        "capacitance": "Electrostatic Potential and Capacitance",
+        "cell cycle": "Cell Cycle and Cell Division",
+        "dna": "Molecular Basis of Inheritance",
+        "pcr": "Biotechnology: Principles and Processes"
+      };
+
+      const PROMPT_STOPWORDS = new Set([
+        "and", "the", "for", "with", "from", "into", "unit", "class", "laws", "work",
+        "energy", "power", "plane", "line", "straight", "matter", "motion", "system",
+        "human", "plant", "cell", "body", "life", "world", "basic", "modern", "thermal",
+        "chemical", "physical", "mechanical", "properties", "principles", "processes",
+        "applications", "basis", "health", "living", "animal", "flowering", "organisms",
+        "physics", "chemistry", "biology", "botany", "zoology", "organic", "inorganic",
+        "concepts", "structure", "classification", "kingdom", "instruments", "charges",
+        "fields", "potential", "current", "moving", "effects", "dual", "nature", "units",
+        "measurements", "particles", "compounds", "elements", "reactions", "strategies",
+        "control", "products", "integration", "populations", "conservation", "issues"
+      ]);
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function hasTerm(text, term) {
+        return new RegExp(`(?:^|[^a-z0-9])${escapeRegex(term)}(?:$|[^a-z0-9])`, "i").test(text);
+      }
+
+      function parseSchedulePrompt(rawText) {
+        const raw = String(rawText || "").trim();
+        if (!raw) return null;
+        let text = raw.toLowerCase();
+        const today = toLocalISO();
+        const rules = {
+          raw,
+          matchedCount: 0,
+          scope: null,
+          dates: null,
+          dateLabel: "",
+          dailyHours: null,
+          strategy: null,
+          mode: null,
+          includeSundayMock: null,
+          coachingOverride: null,
+          classFilter: null,
+          highYieldOnly: false,
+          weakBoost: false,
+          overdueBoost: false,
+          forcedType: null,
+          addMock: false,
+          allowedSlots: null,
+          focusSubjects: [],
+          excludeSubjects: [],
+          focusUnits: [],
+          excludeUnits: [],
+          focusChapterIds: [],
+          excludeChapterIds: [],
+          focusLabels: [],
+          excludeLabels: [],
+          tags: []
+        };
+
+        // 1. Coaching overrides (strip before negation scan so "no coaching tomorrow, 8h Physics" doesn't negate Physics)
+        if (/\b(?:no|skip|without|cancel|off)\s+(?:morning\s+)?coaching\b|\bcoaching\s+(?:off|cancelled|canceled|skip|holiday|leave)\b|\b(?:holiday|leave|chutti|off\s*day)\b/.test(text)) {
+          rules.coachingOverride = "off";
+          rules.tags.push("No coaching");
+          rules.matchedCount++;
+          text = text.replace(/\b(?:no|skip|without|cancel|off)\s+(?:morning\s+)?coaching\b|\bcoaching\s+(?:off|cancelled|canceled|skip|holiday|leave)\b/g, " ");
+        } else if (/\b(?:with|include|keep|add)\s+(?:morning\s+)?coaching\b/.test(text)) {
+          rules.coachingOverride = "on";
+          rules.tags.push("With coaching");
+          rules.matchedCount++;
+          text = text.replace(/\b(?:with|include|keep|add)\s+(?:morning\s+)?coaching\b/g, " ");
+        }
+
+        // 2. Sunday mock / explicit mock test
+        if (/\b(?:no|skip|without|exclude|remove|drop)\s+(?:sunday\s+)?(?:full\s+)?mock(?:\s+test)?\b/.test(text)) {
+          rules.includeSundayMock = false;
+          rules.tags.push("Skip Sunday mock");
+          rules.matchedCount++;
+          text = text.replace(/\b(?:no|skip|without|exclude|remove|drop)\s+(?:sunday\s+)?(?:full\s+)?mock(?:\s+test)?\b/g, " ");
+        } else if (/\b(?:with|include|add|keep)\s+(?:sunday\s+)?(?:full\s+)?mock(?:\s+test)?\b|\bsunday\s+mock\b/.test(text)) {
+          rules.includeSundayMock = true;
+          rules.tags.push("Include Sunday mock");
+          rules.matchedCount++;
+          text = text.replace(/\b(?:with|include|add|keep)\s+(?:sunday\s+)?(?:full\s+)?mock(?:\s+test)?\b/g, " ");
+        } else if (/\b(?:full\s+mock|mock\s+test|take\s+a?\s*mock|schedule\s+a?\s*mock)\b/.test(text)) {
+          rules.addMock = true;
+          rules.tags.push("Add Mock Test (3h)");
+          rules.matchedCount++;
+        }
+
+        // 3. Date range & scope
+        const daysMatch = text.match(/\b(?:next|for|in)?\s*(\d{1,2})\s*(?:days?|d)\b/);
+        const startsTomorrow = /\b(?:tomorrow|tmrw|tmr)\b/.test(text);
+        const startsToday = /\btoday\b/.test(text);
+        if (/\b(?:this\s+)?weekend\b/.test(text)) {
+          const [y, m, d] = today.split("-").map(Number);
+          const dow = new Date(y, m - 1, d).getDay();
+          if (dow === 0) {
+            rules.dates = [today];
+            rules.dateLabel = "Sunday";
+          } else {
+            const satOffset = (6 - dow + 7) % 7;
+            const sat = addDaysISO(today, satOffset);
+            rules.dates = [sat, addDaysISO(sat, 1)];
+            rules.dateLabel = "Weekend (Sat–Sun)";
+          }
+          rules.tags.push(rules.dateLabel);
+          rules.matchedCount++;
+        } else if (daysMatch && Number(daysMatch[1]) >= 1) {
+          const n = Math.max(1, Math.min(14, Number(daysMatch[1])));
+          const base = startsTomorrow ? addDaysISO(today, 1) : (startsToday ? today : ui.selectedDate);
+          rules.dates = Array.from({ length: n }, (_, i) => addDaysISO(base, i));
+          rules.scope = n === 1 ? "day" : null;
+          rules.dateLabel = n === 1 ? (startsTomorrow ? "Tomorrow" : formatNiceDate(base)) : `${n} days (${formatNiceDate(base)} → ${formatNiceDate(rules.dates[n - 1])})`;
+          rules.tags.push(rules.dateLabel);
+          rules.matchedCount++;
+        } else if (/\b(?:full|whole|this|entire)\s+week\b|\b7\s*days?\b/.test(text)) {
+          rules.scope = "week";
+          rules.dateLabel = "Full week";
+          rules.tags.push("Full week");
+          rules.matchedCount++;
+        } else if (/\b(?:rest|remaining)\s+(?:of\s+)?(?:the\s+)?week\b/.test(text)) {
+          rules.scope = "rest_week";
+          rules.dateLabel = "Remaining week";
+          rules.tags.push("Remaining week");
+          rules.matchedCount++;
+        } else if (startsTomorrow) {
+          const tmr = addDaysISO(today, 1);
+          rules.dates = [tmr];
+          rules.scope = "day";
+          rules.dateLabel = `Tomorrow (${formatNiceDate(tmr)})`;
+          rules.tags.push("Tomorrow");
+          rules.matchedCount++;
+        } else if (startsToday) {
+          rules.dates = [today];
+          rules.scope = "day";
+          rules.dateLabel = "Today";
+          rules.tags.push("Today");
+          rules.matchedCount++;
+        } else {
+          const wdNames = [
+            ["sunday", 0], ["sun", 0], ["monday", 1], ["mon", 1], ["tuesday", 2], ["tue", 2],
+            ["wednesday", 3], ["wed", 3], ["thursday", 4], ["thu", 4], ["friday", 5], ["fri", 5], ["saturday", 6], ["sat", 6]
+          ];
+          const foundWd = wdNames.find(([w]) => hasTerm(text, w));
+          if (foundWd) {
+            const [y, m, d] = today.split("-").map(Number);
+            const curDow = new Date(y, m - 1, d).getDay();
+            const delta = (foundWd[1] - curDow + 7) % 7;
+            const target = addDaysISO(today, delta);
+            rules.dates = [target];
+            rules.scope = "day";
+            rules.dateLabel = formatNiceDate(target);
+            rules.tags.push(foundWd[0].slice(0, 1).toUpperCase() + foundWd[0].slice(1, 3));
+            rules.matchedCount++;
+          }
+        }
+
+        // 4. Daily self-study hours
+        const hrMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:hrs?|hours?|h)\b/);
+        if (hrMatch) {
+          const h = Math.max(1, Math.min(12, Math.round(Number(hrMatch[1]) * 2) / 2));
+          rules.dailyHours = h;
+          rules.tags.push(`${h.toFixed(1)}h/day`);
+          rules.matchedCount++;
+        } else if (/\b(?:light|easy|chill|short)\s*(?:day|schedule|plan)?\b/.test(text)) {
+          rules.dailyHours = 3;
+          rules.tags.push("3.0h/day (light)");
+          rules.matchedCount++;
+        } else if (/\b(?:heavy|intense|hardcore|grind|packed)\s*(?:day|schedule|plan)?\b/.test(text)) {
+          rules.dailyHours = rules.coachingOverride === "off" ? 8 : 7;
+          rules.tags.push(`${rules.dailyHours.toFixed(1)}h/day (heavy)`);
+          rules.matchedCount++;
+        }
+
+        // 5. Mode (replace vs fill)
+        if (/\b(?:replace|overwrite|rebuild|regenerate|replan|fresh|redo|clear\s+and)\b/.test(text)) {
+          rules.mode = "replace";
+          rules.tags.push("Replace incomplete");
+          rules.matchedCount++;
+        } else if (/\b(?:fill|empty\s+slots|add\s+to|keep\s+mine)\b/.test(text)) {
+          rules.mode = "fill";
+          rules.tags.push("Fill empty slots");
+          rules.matchedCount++;
+        }
+
+        // 6. Class filter
+        if (/\b(?:class\s*11|11th|xi)\b/.test(text)) {
+          rules.classFilter = 11;
+          rules.tags.push("Class 11");
+          rules.matchedCount++;
+        } else if (/\b(?:class\s*12|12th|xii)\b/.test(text)) {
+          rules.classFilter = 12;
+          rules.tags.push("Class 12");
+          rules.matchedCount++;
+        }
+
+        // 7. Priority & Strategy hints
+        if (/\b(?:high[\s-]?yield|high[\s-]?weight|most\s+important|important\s+chapters)\b/.test(text)) {
+          rules.highYieldOnly = true;
+          rules.tags.push("High yield");
+          rules.matchedCount++;
+        }
+        if (/\b(?:weak|weakest|hard|difficult|backlog|struggling)\b/.test(text)) {
+          rules.weakBoost = true;
+          rules.strategy = "weak";
+          rules.tags.push("Weak areas");
+          rules.matchedCount++;
+        }
+        if (/\b(?:overdue|pending\s+rev|due\s+rev|forgotten)\b/.test(text)) {
+          rules.overdueBoost = true;
+          if (!rules.strategy) rules.strategy = "revision";
+          rules.tags.push("Overdue rev");
+          rules.matchedCount++;
+        }
+        if (/\b(?:balanced|even|equal|pcb)\b/.test(text)) {
+          rules.strategy = "balanced";
+          rules.tags.push("Balanced PCB");
+          rules.matchedCount++;
+        }
+
+        // 8. Activity type override
+        if (/\b(?:pyqs?|previous\s+year)\b/.test(text)) {
+          rules.forcedType = "PYQs";
+          if (!rules.strategy) rules.strategy = "revision";
+          rules.tags.push("Type: PYQs");
+          rules.matchedCount++;
+        } else if (/\b(?:mcqs?|questions?|practice|drill)\b/.test(text)) {
+          rules.forcedType = "MCQ Practice";
+          rules.tags.push("Type: MCQs");
+          rules.matchedCount++;
+        } else if (/\b(?:ncert|reading|deep\s+read)\b/.test(text)) {
+          rules.forcedType = "NCERT Reading";
+          rules.tags.push("Type: NCERT");
+          rules.matchedCount++;
+        } else if (/\b(?:error|errors|mistake|mistakes|autopsy|negative)\b/.test(text)) {
+          rules.forcedType = "Error Analysis";
+          rules.tags.push("Type: Errors");
+          rules.matchedCount++;
+        } else if (/\b(?:revision|revise|rev|recall)\b/.test(text)) {
+          rules.forcedType = "Revision";
+          if (!rules.strategy) rules.strategy = "revision";
+          rules.tags.push("Type: Revision");
+          rules.matchedCount++;
+        }
+
+        // 9. Slot filter (only restrict when explicitly naming slots)
+        const slotMatches = [];
+        if (hasTerm(text, "morning")) slotMatches.push("Morning");
+        if (hasTerm(text, "afternoon")) slotMatches.push("Afternoon");
+        if (hasTerm(text, "evening")) slotMatches.push("Evening");
+        if (hasTerm(text, "night")) slotMatches.push("Night");
+        if (slotMatches.length > 0 && slotMatches.length < 4) {
+          rules.allowedSlots = slotMatches;
+          rules.tags.push(`Slots: ${slotMatches.join("/")}`);
+          rules.matchedCount++;
+        }
+
+        // 10. Segment-aware Subjects, Units & Chapter matching (handles "skip X", "no Y", "without Z")
+        const addUnique = (arr, val) => { if (!arr.includes(val)) arr.push(val); };
+        const negClauses = [];
+        const posClauses = [];
+        text.split(/[,.;]/).forEach(chunk => {
+          const splitNeg = chunk.split(/\b(?:skip|exclude|avoid|except|without|no|drop)\b/);
+          if (splitNeg[0].trim()) posClauses.push(splitNeg[0].trim());
+          for (let i = 1; i < splitNeg.length; i++) {
+            const nc = splitNeg[i].trim();
+            if (nc) negClauses.push(nc);
+          }
+        });
+
+        const scanClause = (clause, isNeg) => {
+          const targetSubj = isNeg ? rules.excludeSubjects : rules.focusSubjects;
+          const targetUnit = isNeg ? rules.excludeUnits : rules.focusUnits;
+          const targetCh = isNeg ? rules.excludeChapterIds : rules.focusChapterIds;
+          const targetLbl = isNeg ? rules.excludeLabels : rules.focusLabels;
+
+          if (hasTerm(clause, "physics") || hasTerm(clause, "phy")) addUnique(targetSubj, "Physics");
+          if (hasTerm(clause, "chemistry") || hasTerm(clause, "chem")) addUnique(targetSubj, "Chemistry");
+          if (hasTerm(clause, "botany") || hasTerm(clause, "bot")) addUnique(targetSubj, "Botany");
+          if (hasTerm(clause, "zoology") || hasTerm(clause, "zoo")) addUnique(targetSubj, "Zoology");
+          if (hasTerm(clause, "biology") || hasTerm(clause, "bio")) {
+            addUnique(targetSubj, "Botany");
+            addUnique(targetSubj, "Zoology");
+          }
+
+          Object.entries(PROMPT_CHAPTER_ALIASES).forEach(([alias, title]) => {
+            if (hasTerm(clause, alias)) {
+              const ch = SYLLABUS.find(c => c.title.toLowerCase() === title.toLowerCase());
+              if (ch) {
+                addUnique(targetCh, ch.id);
+                addUnique(targetLbl, ch.title.split(" and ")[0]);
+              }
+            }
+          });
+
+          PROMPT_UNIT_ALIASES.forEach(entry => {
+            if (entry.patterns.some(p => hasTerm(clause, p))) {
+              addUnique(targetUnit, entry.unit);
+              addUnique(targetLbl, entry.unit);
+            }
+          });
+
+          SYLLABUS.forEach(ch => {
+            const norm = ch.title.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+            if (norm.length >= 5 && hasTerm(clause, norm)) {
+              addUnique(targetCh, ch.id);
+              addUnique(targetLbl, ch.title);
+              return;
+            }
+            const words = norm.split(" ").filter(w => w.length >= 5 && !PROMPT_STOPWORDS.has(w));
+            if (words.some(w => w.length >= 7 && hasTerm(clause, w))) {
+              addUnique(targetCh, ch.id);
+              addUnique(targetLbl, ch.title);
+            } else if (words.length >= 2) {
+              for (let i = 0; i < words.length - 1; i++) {
+                if (hasTerm(clause, `${words[i]} ${words[i + 1]}`)) {
+                  addUnique(targetCh, ch.id);
+                  addUnique(targetLbl, ch.title);
+                  break;
+                }
+              }
+            }
+          });
+        };
+
+        posClauses.forEach(c => scanClause(c, false));
+        negClauses.forEach(c => scanClause(c, true));
+
+        if (rules.focusSubjects.length) {
+          const disp = [...rules.focusSubjects];
+          const hasBothBio = disp.includes("Botany") && disp.includes("Zoology");
+          const pretty = hasBothBio ? ["Biology", ...disp.filter(s => s !== "Botany" && s !== "Zoology")] : disp;
+          rules.tags.push(`Focus: ${pretty.join(", ")}`);
+          rules.matchedCount++;
+        }
+        if (rules.focusUnits.length && rules.focusChapterIds.length === 0) {
+          rules.tags.push(`Unit: ${rules.focusUnits.slice(0, 3).join(", ")}`);
+          rules.matchedCount++;
+        }
+        if (rules.focusChapterIds.length) {
+          const chNames = rules.focusChapterIds.slice(0, 2).map(id => {
+            const c = SYLLABUS.find(x => x.id === id);
+            return c ? c.title.split(" and ")[0].split(":")[0] : id;
+          });
+          rules.tags.push(`Ch: ${chNames.join(", ")}${rules.focusChapterIds.length > 2 ? ` +${rules.focusChapterIds.length - 2}` : ""}`);
+          rules.matchedCount++;
+        }
+        if (rules.excludeSubjects.length || rules.excludeChapterIds.length || rules.excludeUnits.length) {
+          const ex = [];
+          if (rules.excludeSubjects.length) ex.push(...rules.excludeSubjects);
+          if (rules.excludeUnits.length) ex.push(...rules.excludeUnits);
+          if (rules.excludeChapterIds.length) {
+            rules.excludeChapterIds.forEach(id => {
+              const c = SYLLABUS.find(x => x.id === id);
+              if (c) ex.push(c.title.split(" and ")[0].split(":")[0]);
+            });
+          }
+          rules.tags.push(`Skip: ${[...new Set(ex)].slice(0, 3).join(", ")}`);
+          rules.matchedCount++;
+        }
+
+        return rules;
+      }
+
       function buildSmartSchedule(opts) {
-        const { scope, strategy, dailyHours, includeSundayMock, mode, anchorDate } = opts;
+        const { scope, strategy, dailyHours, includeSundayMock, mode, anchorDate, promptRules = null } = opts;
+        const pr = promptRules;
         const signals = analyzeNeetSignals();
         const phaseKey = signals.phase.key;
         const today = toLocalISO();
 
-        // Dates to generate
+        // Dates to generate (prompt custom dates take precedence)
         let dates = [];
-        if (scope === "day") dates = [anchorDate];
+        if (pr && Array.isArray(pr.dates) && pr.dates.length) {
+          dates = [...pr.dates];
+        } else if (scope === "day") dates = [anchorDate];
         else if (scope === "week") {
           const mon = getMondayISO(anchorDate);
           dates = Array.from({ length: 7 }, (_, i) => addDaysISO(mon, i));
@@ -3164,7 +3636,34 @@
           let score = 10;
           let reasons = [];
 
+          if (pr) {
+            if (pr.excludeChapterIds.includes(ch.id)) return { score: -9999, reason: "" };
+            if (pr.excludeUnits.includes(ch.unit)) return { score: -9999, reason: "" };
+            if (pr.excludeSubjects.includes(ch.subject)) return { score: -9999, reason: "" };
+          }
+
           if (desiredSubj && ch.subject !== desiredSubj) return { score: -999, reason: "" };
+
+          if (pr) {
+            if (pr.focusChapterIds.includes(ch.id)) {
+              score += 220;
+              reasons.push("Prompt pick");
+            } else if (pr.focusUnits.includes(ch.unit)) {
+              score += 110;
+              reasons.push(ch.unit);
+            }
+            if (pr.classFilter && ch.cls === pr.classFilter) {
+              score += 65;
+              if (!reasons.includes("Prompt pick")) reasons.push(`Class ${ch.cls}`);
+            } else if (pr.classFilter && ch.cls !== pr.classFilter) {
+              score -= 80;
+            }
+            if (pr.highYieldOnly) {
+              score += ch.weight === "High" ? 55 : (ch.weight === "Low" ? -40 : 0);
+            }
+            if (pr.weakBoost && cs.confidence === "weak") score += 40;
+            if (pr.overdueBoost && cs.nextRev && cs.nextRev <= dateISO) score += 40;
+          }
           const allDone = cs.ncert && cs.pyq && cs.rev;
           if (onlyRevOrPyq && !cs.ncert && !allDone) score -= 18;
 
@@ -3218,9 +3717,9 @@
             reasons.push("Error-prone subj.");
           }
 
-          // Anti-repetition penalty
+          // Anti-repetition penalty (stronger when prompt selects multiple targets)
           const repeats = usedChapterCount[ch.id] || 0;
-          if (repeats > 0) score -= repeats * 75;
+          if (repeats > 0) score -= repeats * (pr && (pr.focusChapterIds.length || pr.focusUnits.length) ? 240 : 85);
           if (adjacentSet.has(ch.id) && mode === "fill") score -= 50;
 
           // Balance across subjects slightly
@@ -3235,6 +3734,13 @@
             const { score, reason } = scoreChapter(ch, dateISO, subj, onlyRevOrPyq);
             if (!best || score > best.score) best = { ch, score, reason };
           });
+          if ((!best || best.score < -500) && subj) {
+            SYLLABUS.forEach(ch => {
+              const { score, reason } = scoreChapter(ch, dateISO, null, onlyRevOrPyq);
+              if (!best || score > best.score) best = { ch, score, reason };
+            });
+          }
+          if (!best || best.score < -5000) return null;
           if (best && best.ch) {
             usedChapterCount[best.ch.id] = (usedChapterCount[best.ch.id] || 0) + 1;
             scheduledSubjRecent[best.ch.subject]++;
@@ -3263,12 +3769,15 @@
         const coachCfg = getCoachingConfig();
         dates.forEach((dateISO, dIdx) => {
           const existingDay = state.tasks.filter(t => t.date === dateISO);
-          const occupiedSlots = new Set(
-            (mode === "replace" ? existingDay.filter(t => t.done) : existingDay).map(t => t.slot)
-          );
+          const baseExisting = mode === "replace"
+            ? existingDay.filter(t => t.done)
+            : (pr && pr.coachingOverride === "off" ? existingDay.filter(t => !(isCoachingTask(t) && !t.done)) : existingDay);
+          const occupiedSlots = new Set(baseExisting.map(t => t.slot));
 
           const isSun = isSundayISO(dateISO);
-          const hasCoach = hasCoachingOn(dateISO);
+          const hasCoach = pr && pr.coachingOverride === "off"
+            ? false
+            : (pr && pr.coachingOverride === "on" ? true : hasCoachingOn(dateISO));
           const dayBlocks = [];
 
           if (hasCoach) {
@@ -3279,37 +3788,67 @@
             const revPick = pickBest(dateISO, null, true);
             const errSubj = signals.weakestSubject || "Physics";
             const errPick = pickBest(dateISO, errSubj, false);
-            dayBlocks.push(
-              { slot: "Morning", subject: revPick.ch.subject, chapterId: revPick.ch.id, type: "Revision", title: `${revPick.ch.title} — pre-mock formula/NCERT scan`, duration: Math.min(2, Math.max(1, Math.round(dailyHours * 0.25 * 2) / 2)), priority: "high", reason: "Pre-mock warm-up" },
-              { slot: "Afternoon", subject: "Botany", chapterId: "", type: "Mock Test", title: "Full Syllabus NEET Mock Test (2:00–5:00 PM)", duration: 3, priority: "high", reason: "Sunday NEET slot" },
-              { slot: "Evening", subject: errSubj, chapterId: errPick.ch.id, type: "Error Analysis", title: `Mock autopsy & negative-marks review (${errSubj} focus)`, duration: 1.5, priority: "high", reason: "Fix −1 errors" }
-            );
+            if (revPick) dayBlocks.push({ slot: "Morning", subject: revPick.ch.subject, chapterId: revPick.ch.id, type: "Revision", title: `${revPick.ch.title} — pre-mock formula/NCERT scan`, duration: Math.min(2, Math.max(1, Math.round(dailyHours * 0.25 * 2) / 2)), priority: "high", reason: "Pre-mock warm-up" });
+            dayBlocks.push({ slot: "Afternoon", subject: "Botany", chapterId: "", type: "Mock Test", title: "Full Syllabus NEET Mock Test (2:00–5:00 PM)", duration: 3, priority: "high", reason: "Sunday NEET slot" });
+            if (errPick) dayBlocks.push({ slot: "Evening", subject: errSubj, chapterId: errPick.ch.id, type: "Error Analysis", title: `Mock autopsy & negative-marks review (${errSubj} focus)`, duration: 1.5, priority: "high", reason: "Fix −1 errors" });
           } else {
-            const slotsToUse = hasCoach
+            let slotsToUse = hasCoach
               ? ["Afternoon", "Evening", "Night"]
-              : (dailyHours < 4.5 ? ["Morning", "Afternoon", "Night"] : SLOTS);
-            const durs = computeDurations(dailyHours, slotsToUse.length);
-            // Subject sequence rotated smoothly with weakness weighting
-            const orderSubjs = strategy === "balanced"
-              ? (slotsToUse.length === 3
-                ? (dIdx % 3 === 0 ? ["Physics", "Chemistry", "Botany"] : dIdx % 3 === 1 ? ["Chemistry", "Zoology", "Physics"] : ["Botany", "Physics", "Zoology"])
-                : [dIdx % 2 === 0 ? "Botany" : "Zoology", "Physics", "Chemistry", dIdx % 2 === 0 ? "Zoology" : "Botany"])
-              : (() => {
-                  const sorted = [...SUBJECTS].sort((a, b) => (subjWeight[b] - scheduledSubjRecent[b] * 0.08) - (subjWeight[a] - scheduledSubjRecent[a] * 0.08));
-                  const bioAlt = dIdx % 2 === 0 ? "Botany" : "Zoology";
-                  return [
-                    sorted[0],
-                    sorted[1] === sorted[0] ? bioAlt : sorted[1],
-                    sorted[2],
-                    sorted[3]
-                  ];
-                })();
+              : (dailyHours < 4.5 ? ["Morning", "Afternoon", "Night"] : [...SLOTS]);
+            if (pr && pr.allowedSlots && pr.allowedSlots.length) {
+              const filtered = pr.allowedSlots.filter(s => !hasCoach || s !== "Morning");
+              if (filtered.length) slotsToUse = filtered;
+            }
+            const durs = slotsToUse.length === 1
+              ? [dailyHours]
+              : (slotsToUse.length === 2
+                ? [Math.max(0.5, Math.round(dailyHours * 0.55 * 2) / 2), Math.max(0.5, Math.round((dailyHours - Math.max(0.5, Math.round(dailyHours * 0.55 * 2) / 2)) * 2) / 2)]
+                : computeDurations(dailyHours, slotsToUse.length));
+
+            let orderSubjs;
+            if (pr && (pr.focusSubjects.length || pr.focusChapterIds.length || pr.focusUnits.length)) {
+              const pool = pr.focusSubjects.length
+                ? pr.focusSubjects.filter(s => !pr.excludeSubjects.includes(s))
+                : null;
+              orderSubjs = slotsToUse.map((_, sIdx) => {
+                if (pr.focusChapterIds.length > sIdx || (!pool && pr.focusUnits.length)) return null;
+                if (pool && pool.length) return pool[(dIdx + sIdx) % pool.length];
+                return null;
+              });
+            } else {
+              const eligible = SUBJECTS.filter(s => !(pr && pr.excludeSubjects.includes(s)));
+              const basePool = eligible.length ? eligible : SUBJECTS;
+              if (strategy === "balanced" && basePool.length === 4) {
+                orderSubjs = slotsToUse.length <= 3
+                  ? (dIdx % 3 === 0 ? ["Physics", "Chemistry", "Botany"] : dIdx % 3 === 1 ? ["Chemistry", "Zoology", "Physics"] : ["Botany", "Physics", "Zoology"])
+                  : [dIdx % 2 === 0 ? "Botany" : "Zoology", "Physics", "Chemistry", dIdx % 2 === 0 ? "Zoology" : "Botany"];
+              } else {
+                const sorted = [...basePool].sort((a, b) => (subjWeight[b] - scheduledSubjRecent[b] * 0.08) - (subjWeight[a] - scheduledSubjRecent[a] * 0.08));
+                orderSubjs = slotsToUse.map((_, sIdx) => sorted[(dIdx + sIdx) % sorted.length]);
+              }
+            }
 
             slotsToUse.forEach((slot, sIdx) => {
-              const onlyRev = slot === "Night" || strategy === "revision";
+              if (pr && pr.addMock && dIdx === 0 && ((slot === "Afternoon") || (sIdx === 0 && !slotsToUse.includes("Afternoon")))) {
+                dayBlocks.push({
+                  slot,
+                  subject: "Botany",
+                  chapterId: "",
+                  type: "Mock Test",
+                  title: "Full Syllabus NEET Mock Test (Prompt)",
+                  duration: Math.max(3, durs[sIdx]),
+                  priority: "high",
+                  reason: "Prompt: Mock"
+                });
+                return;
+              }
+              const onlyRev = (pr && pr.forcedType === "Revision") || (slot === "Night" && !(pr && pr.forcedType)) || strategy === "revision";
               const best = pickBest(dateISO, orderSubjs[sIdx], onlyRev);
               if (!best || !best.ch) return;
-              const type = slot === "Night" ? "Revision" : pickActivityType(best.ch, slot);
+              const type = (pr && pr.forcedType) ? pr.forcedType : (slot === "Night" ? "Revision" : pickActivityType(best.ch, slot));
+              const reasonStr = (pr && pr.forcedType && !best.reason.includes(pr.forcedType))
+                ? `${best.reason} · ${pr.forcedType}`
+                : best.reason;
               dayBlocks.push({
                 slot,
                 subject: best.ch.subject,
@@ -3317,8 +3856,8 @@
                 type,
                 title: formatTitle(best.ch, type),
                 duration: durs[sIdx],
-                priority: best.ch.weight === "High" || getChapterState(best.ch.id).confidence === "weak" ? "high" : "normal",
-                reason: best.reason
+                priority: best.ch.weight === "High" || getChapterState(best.ch.id).confidence === "weak" || (pr && pr.focusChapterIds.includes(best.ch.id)) ? "high" : "normal",
+                reason: reasonStr
               });
             });
           }
@@ -3340,7 +3879,8 @@
           dailyHours: Number(document.getElementById("ap-hours").value) || 5.5,
           mode: document.getElementById("ap-mode").value,
           includeSundayMock: document.getElementById("ap-sunday-mock").checked,
-          anchorDate: ui.selectedDate
+          anchorDate: ui.selectedDate,
+          promptRules: ui.autoPlanParsed
         };
         document.getElementById("ap-hours-readout").textContent = `${opts.dailyHours.toFixed(1)} hrs / day`;
         const result = buildSmartSchedule(opts);
@@ -3352,9 +3892,12 @@
         const mockLine = s.weakestSubject
           ? `Mock gap detected: <strong>${s.weakestSubject}</strong> (${s.mockAvgPct[s.weakestSubject]}%) vs <strong>${s.strongestSubject}</strong> (${s.mockAvgPct[s.strongestSubject]}%) — weighting ${s.weakestSubject} higher.`
           : `No full mock scores yet — using NEET marks weightage (Bio 50%, Phy 25%, Chem 25%) and chapter flags.`;
-        const coachLine = c.enabled && c.days.length
-          ? `<p class="text-[var(--foreground)]">Morning blocked: <strong>${esc(c.label)} (${formatTime12(c.start)} – ${formatTime12(c.end)})</strong> · self-study scheduled in Afternoon, Evening &amp; Night.</p>`
-          : "";
+        const pr = opts.promptRules;
+        const coachLine = pr && pr.coachingOverride === "off"
+          ? `<p class="text-[var(--foreground)]">Prompt override: <strong>Coaching skipped</strong> for these dates — Morning opened for self-study.</p>`
+          : (c.enabled && c.days.length
+            ? `<p class="text-[var(--foreground)]">Morning blocked: <strong>${esc(c.label)} (${formatTime12(c.start)} – ${formatTime12(c.end)})</strong> · self-study scheduled in Afternoon, Evening &amp; Night.</p>`
+            : "");
         document.getElementById("ap-insights").innerHTML = `
           <div class="flex items-center justify-between flex-wrap gap-1.5">
             <span class="font-semibold text-[var(--foreground)]">Smart Diagnostics</span>
@@ -3400,12 +3943,60 @@
         }
       }
 
+      function renderPromptSummary() {
+        const sumEl = document.getElementById("ap-prompt-summary");
+        const clrBtn = document.getElementById("btn-ap-clear-prompt");
+        const pr = ui.autoPlanParsed;
+        if (!pr) {
+          sumEl.classList.add("hidden");
+          sumEl.innerHTML = "";
+          clrBtn.classList.add("hidden");
+          return;
+        }
+        clrBtn.classList.remove("hidden");
+        sumEl.classList.remove("hidden");
+        if (!pr.tags.length) {
+          sumEl.innerHTML = `<span class="text-[var(--muted-foreground)]">No specific rule matched — try mentioning subjects (Physics, Bio, Organic), hours (4h), days (3 days), NCERT/PYQs/revision, or "no coaching".</span>`;
+          return;
+        }
+        sumEl.innerHTML = `<span class="text-[var(--muted-foreground)] font-medium mr-0.5">Parsed:</span>` +
+          pr.tags.map(t => `<span class="reason-chip px-2 py-0.5 rounded-full">${esc(t)}</span>`).join("");
+      }
+
+      function applyAutoPlanPrompt(rawOverride = null) {
+        const input = document.getElementById("ap-prompt-input");
+        const text = rawOverride !== null ? rawOverride : input.value;
+        if (rawOverride !== null) input.value = rawOverride;
+        const trimmed = text.trim();
+        if (!trimmed) {
+          ui.autoPlanPromptText = "";
+          ui.autoPlanParsed = null;
+          renderPromptSummary();
+          renderAutoPlanPreview();
+          return;
+        }
+        const parsed = parseSchedulePrompt(trimmed);
+        ui.autoPlanPromptText = trimmed;
+        ui.autoPlanParsed = parsed;
+        if (parsed.scope) document.getElementById("ap-scope").value = parsed.scope;
+        if (parsed.strategy) document.getElementById("ap-strategy").value = parsed.strategy;
+        if (parsed.dailyHours !== null) document.getElementById("ap-hours").value = String(Math.max(2, Math.min(12, parsed.dailyHours)));
+        if (parsed.mode) document.getElementById("ap-mode").value = parsed.mode;
+        if (parsed.includeSundayMock !== null) document.getElementById("ap-sunday-mock").checked = parsed.includeSundayMock;
+        renderPromptSummary();
+        renderAutoPlanPreview();
+      }
+
       function openAutoPlanModal(defaultScope = "day") {
         document.getElementById("ap-scope").value = defaultScope;
         document.getElementById("ap-hours").value = String(Math.max(2, Math.min(12, state.settings.dailyHours || 5.5)));
         document.getElementById("ap-strategy").value = "adaptive";
         document.getElementById("ap-mode").value = "fill";
         document.getElementById("ap-sunday-mock").checked = true;
+        ui.autoPlanPromptText = "";
+        ui.autoPlanParsed = null;
+        document.getElementById("ap-prompt-input").value = "";
+        renderPromptSummary();
         renderAutoPlanPreview();
         openModal("modal-autoplan");
       }
@@ -4224,11 +4815,39 @@
           showToast("Study block added.");
         });
 
+        // Smart Auto-Plan prompt bar (local parser, Enter parses instead of closing modal)
+        document.getElementById("btn-ap-run-prompt").addEventListener("click", () => applyAutoPlanPrompt());
+        document.getElementById("btn-ap-clear-prompt").addEventListener("click", () => {
+          document.getElementById("ap-prompt-input").value = "";
+          applyAutoPlanPrompt("");
+        });
+        document.getElementById("ap-prompt-input").addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            applyAutoPlanPrompt();
+          }
+        });
+        document.querySelectorAll("[data-prompt-example]").forEach(btn => {
+          btn.addEventListener("click", () => applyAutoPlanPrompt(btn.dataset.promptExample));
+        });
+
         // Smart Auto-Plan modal live updates & submit
         ["ap-scope", "ap-strategy", "ap-hours", "ap-mode", "ap-sunday-mock"].forEach(id => {
           const el = document.getElementById(id);
-          el.addEventListener("input", renderAutoPlanPreview);
-          el.addEventListener("change", renderAutoPlanPreview);
+          el.addEventListener("input", () => {
+            if (id === "ap-scope" && ui.autoPlanParsed) {
+              ui.autoPlanParsed.dates = null;
+              ui.autoPlanParsed.scope = el.value;
+            }
+            renderAutoPlanPreview();
+          });
+          el.addEventListener("change", () => {
+            if (id === "ap-scope" && ui.autoPlanParsed) {
+              ui.autoPlanParsed.dates = null;
+              ui.autoPlanParsed.scope = el.value;
+            }
+            renderAutoPlanPreview();
+          });
         });
 
         document.getElementById("form-autoplan").addEventListener("submit", e => {
@@ -4236,9 +4855,11 @@
           if (!ui.pendingAutoPlan || !ui.pendingAutoPlan.planned.length) return;
           const prevSnapshot = state.tasks.map(t => ({ ...t }));
           const { opts, dates, planned } = ui.pendingAutoPlan;
+          const dSet = new Set(dates);
           if (opts.mode === "replace") {
-            const dSet = new Set(dates);
             state.tasks = state.tasks.filter(t => !(dSet.has(t.date) && !t.done));
+          } else if (opts.promptRules && opts.promptRules.coachingOverride === "off") {
+            state.tasks = state.tasks.filter(t => !(dSet.has(t.date) && isCoachingTask(t) && !t.done));
           }
           planned.forEach(p => state.tasks.push({ ...p, id: uid("t") }));
           saveState();
